@@ -1,0 +1,2274 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Waves | Single Source Specialty Drug Financial Model</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<style>
+/* Inter as a Wallop fallback. Swap to @font-face for Wallop when files are available. */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=DM+Mono:wght@400;500&display=swap');
+
+/* ============================================================
+   1. TOKENS — REFERENCE + SEMANTIC
+   ============================================================ */
+.wv-app {
+  /* reference — color */
+  --wv-color-teal-900:      #084142;
+  --wv-color-aqua-500:      #00D9DD;
+  --wv-color-aqua-300:      #43ECEF;
+  --wv-color-cream-100:     #F4EFE8;
+  --wv-color-white:         #FFFFFF;
+  --wv-color-black:         #000000;
+  --wv-color-grey-700:      #888888;
+  --wv-color-grey-500:      #B6B6B6;
+  --wv-color-grey-300:      #CDCDCD;
+  --wv-color-tangerine-500: #FF8F0D;
+  --wv-color-lavender-500:  #C493FF;
+  --wv-color-green:         #0F8B4C;
+  --wv-color-red:           #B42318;
+  --wv-color-amber:         #C98A12;
+
+  /* reference — space (4/8 grid) */
+  --wv-space-1:  4px;
+  --wv-space-2:  8px;
+  --wv-space-3:  12px;
+  --wv-space-4:  16px;
+  --wv-space-5:  20px;
+  --wv-space-6:  24px;
+  --wv-space-8:  32px;
+  --wv-space-10: 40px;
+  --wv-space-12: 48px;
+  --wv-space-16: 64px;
+
+  /* reference — radius */
+  --wv-radius-sm:   4px;
+  --wv-radius-md:   8px;
+  --wv-radius-lg:   16px;
+  --wv-radius-xl:   24px;
+  --wv-radius-pill: 999px;
+
+  /* reference — shadow */
+  --wv-shadow-sm: 0 1px 2px rgba(0,0,0,0.04);
+  --wv-shadow-md: 0 2px 8px rgba(0,0,0,0.06);
+
+  /* reference — type */
+  --wv-font-display: 'Wallop', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --wv-font-mono:    'DM Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* reference — z */
+  --wv-z-sticky: 100;
+  --wv-z-notif:  9999;
+
+  /* semantic — surface */
+  --wv-surface-page:     var(--wv-color-cream-100);
+  --wv-surface-card:     var(--wv-color-white);
+  --wv-surface-soft:     var(--wv-color-cream-100);
+  --wv-surface-brand:    var(--wv-color-teal-900);
+  --wv-surface-action:   var(--wv-color-aqua-500);
+  --wv-surface-inactive: var(--wv-color-grey-300);
+
+  /* semantic — text */
+  --wv-text-default:     var(--wv-color-black);
+  --wv-text-muted:       var(--wv-color-grey-700);
+  --wv-text-placeholder: var(--wv-color-grey-500);
+  --wv-text-on-brand:    var(--wv-color-white);
+  --wv-text-on-action:   var(--wv-color-black);
+  --wv-text-accent:      var(--wv-color-aqua-500);
+
+  /* semantic — border */
+  --wv-border-default: var(--wv-color-grey-500);
+  --wv-border-soft:    rgba(0,0,0,0.08);
+
+  /* semantic — status */
+  --wv-status-good: var(--wv-color-green);
+  --wv-status-bad:  var(--wv-color-red);
+  --wv-status-warn: var(--wv-color-amber);
+}
+
+/* ============================================================
+   2. RESET — scoped to .wv-app (won't leak into Webflow page)
+   ============================================================ */
+.wv-app,
+.wv-app *,
+.wv-app *::before,
+.wv-app *::after { box-sizing: border-box; }
+
+.wv-app {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: var(--wv-space-6);
+  background: var(--wv-surface-page);
+  color: var(--wv-text-default);
+  font-family: var(--wv-font-display);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.2;
+}
+.wv-app h1, .wv-app h2, .wv-app h3, .wv-app h4,
+.wv-app p, .wv-app ul, .wv-app ol, .wv-app figure { margin: 0; padding: 0; }
+.wv-app button { font: inherit; color: inherit; }
+.wv-app.is-compact .wv-adv-col { display: none !important; }
+
+/* ============================================================
+   3. ATOMS — HEADINGS (weight 400, tight letter-spacing)
+   ============================================================ */
+.wv-heading {
+  font-family: var(--wv-font-display);
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--wv-text-default);
+  letter-spacing: -0.014em;
+}
+.wv-heading--h1 { font-size: 80px; }
+.wv-heading--h2 { font-size: 22px; }
+.wv-heading--h3 { font-size: 18px; }
+.wv-heading--h4 { font-size: 16px; }
+
+/* ============================================================
+   3. ATOMS — EYEBROW (wide-tracked uppercase label)
+   ============================================================ */
+.wv-eyebrow {
+  display: block;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.2;
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  color: var(--wv-text-default);
+  margin-bottom: var(--wv-space-1);
+}
+.wv-eyebrow--wide  { letter-spacing: 0.5em; }
+.wv-eyebrow--muted { color: var(--wv-text-muted); }
+
+/* ============================================================
+   3. ATOMS — BUTTON
+   ============================================================ */
+.wv-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--wv-space-2);
+  border: 1px solid transparent;
+  border-radius: var(--wv-radius-pill);
+  padding: 9px var(--wv-space-4);
+  font-family: var(--wv-font-display);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.36;
+  cursor: pointer;
+  background: transparent;
+  color: var(--wv-text-default);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color .15s, color .15s, border-color .15s, transform .12s;
+}
+.wv-btn:hover { transform: translateY(-1px); }
+.wv-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--wv-color-white), 0 0 0 4px var(--wv-color-teal-900);
+}
+.wv-btn--primary       { background: var(--wv-surface-action); color: var(--wv-text-on-action); }
+.wv-btn--primary:hover { background: var(--wv-color-aqua-300); }
+.wv-btn--brand         { background: var(--wv-surface-brand); color: var(--wv-text-on-brand); }
+.wv-btn--brand:hover   { background: #0a5152; }
+.wv-btn--ghost         { border-color: var(--wv-color-black); }
+.wv-btn--ghost:hover   { background: var(--wv-color-black); color: var(--wv-color-white); }
+.wv-btn--link {
+  padding: var(--wv-space-2) var(--wv-space-3);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+}
+.wv-btn--link:hover    { color: var(--wv-surface-action); transform: none; }
+.wv-btn--danger        { padding: 0; font-size: 12px; color: var(--wv-status-bad); }
+.wv-btn--danger:hover  { transform: none; text-decoration: underline; }
+.wv-btn--sm            { padding: 6px var(--wv-space-3); font-size: 12px; }
+
+/* ============================================================
+   3. ATOMS — CHIP (tracked uppercase pill)
+   ============================================================ */
+.wv-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--wv-space-1);
+  padding: 5px var(--wv-space-3);
+  border-radius: var(--wv-radius-pill);
+  border: 1px solid var(--wv-border-default);
+  background: transparent;
+  color: var(--wv-text-default);
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.2;
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  white-space: nowrap;
+}
+.wv-chip--success { color: var(--wv-status-good);   border-color: var(--wv-status-good); }
+.wv-chip--warn    { color: var(--wv-status-warn);   border-color: var(--wv-status-warn); }
+.wv-chip--error   { color: var(--wv-status-bad);    border-color: var(--wv-status-bad); }
+.wv-chip--info    { color: var(--wv-surface-brand); border-color: var(--wv-surface-brand); }
+.wv-chip--solid   { background: var(--wv-surface-action); color: var(--wv-text-on-action); border-color: transparent; }
+
+/* ============================================================
+   3. ATOMS — FORM (underline-only inputs)
+   ============================================================ */
+.wv-label {
+  display: block;
+  margin-bottom: var(--wv-space-1);
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--wv-text-default);
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+}
+.wv-input {
+  width: 100%;
+  border: none;
+  border-bottom: 1px solid var(--wv-border-default);
+  border-radius: 0;
+  padding: var(--wv-space-2) 0;
+  background: transparent;
+  font-family: var(--wv-font-display);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--wv-text-default);
+  outline: none;
+  transition: border-color .15s;
+}
+.wv-input:focus        { border-bottom-color: var(--wv-surface-brand); }
+.wv-input::placeholder { color: var(--wv-text-placeholder); }
+.wv-input--search      { width: 220px; }
+textarea.wv-input      { min-height: 110px; resize: vertical; }
+
+/* ============================================================
+   4. MOLECULES — CARD
+   ============================================================ */
+.wv-card {
+  background: var(--wv-surface-card);
+  border-radius: var(--wv-radius-lg);
+  padding: var(--wv-space-5);
+  box-shadow: var(--wv-shadow-sm);
+}
+.wv-card--soft { background: var(--wv-surface-soft); box-shadow: none; }
+.wv-card__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--wv-space-3);
+  margin-bottom: var(--wv-space-4);
+  flex-wrap: wrap;
+}
+
+/* ============================================================
+   4. MOLECULES — FIELD (label + input + note bundle)
+   ============================================================ */
+.wv-field { display: flex; flex-direction: column; gap: 0; }
+.wv-field__note { font-size: 12px; color: var(--wv-text-muted); line-height: 1.4; }
+
+/* ============================================================
+   4. MOLECULES — STAT (replaces .kpi / .mini-stat / .summary-box)
+   ============================================================ */
+.wv-stat {
+  padding: var(--wv-space-3) var(--wv-space-4);
+  background: var(--wv-color-white);
+  border-radius: var(--wv-radius-md);
+}
+.wv-stat__label {
+  display: block;
+  font-size: 10px;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  color: var(--wv-text-muted);
+  margin-bottom: var(--wv-space-1);
+}
+.wv-stat__value {
+  display: block;
+  font-size: 18px;
+  font-weight: 400;
+  letter-spacing: -0.014em;
+  line-height: 1.2;
+  color: var(--wv-text-default);
+}
+.wv-stat__sub {
+  display: block;
+  margin-top: 2px;
+  font-size: 11px;
+  color: var(--wv-text-muted);
+}
+.wv-stat--kpi  .wv-stat__value { font-size: 24px; }
+.wv-stat--mini .wv-stat__value { font-size: 16px; }
+.wv-stat__value--good { color: var(--wv-status-good); }
+.wv-stat__value--bad  { color: var(--wv-status-bad); }
+
+/* ============================================================
+   4. MOLECULES — ROW (selected drug, batch row, alert)
+   ============================================================ */
+.wv-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: var(--wv-space-3);
+  padding: var(--wv-space-3) var(--wv-space-4);
+  background: var(--wv-color-white);
+  border-radius: var(--wv-radius-md);
+}
+.wv-row__title { font-size: 14px; color: var(--wv-text-default); margin-bottom: 2px; }
+.wv-row__meta  { display: flex; flex-wrap: wrap; gap: var(--wv-space-2); font-size: 11px; color: var(--wv-text-muted); }
+
+/* ============================================================
+   5. ORGANISMS — TAB STRIP (numbered pill + right-side actions)
+   ============================================================ */
+.wv-tab-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--wv-space-4);
+  flex-wrap: wrap;
+  margin-bottom: var(--wv-space-5);
+}
+.wv-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--wv-space-1);
+  padding: 5px;
+  background: var(--wv-color-white);
+  border-radius: var(--wv-radius-pill);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+.wv-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--wv-space-2);
+  padding: 5px var(--wv-space-4) 5px 5px;
+  background: transparent;
+  border: none;
+  border-radius: var(--wv-radius-pill);
+  font-family: var(--wv-font-display);
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: -0.014em;
+  color: var(--wv-text-default);
+  cursor: pointer;
+  transition: background-color .15s, color .15s;
+}
+.wv-tab__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--wv-color-cream-100);
+  flex-shrink: 0;
+  transition: background-color .15s;
+}
+.wv-tab__icon-svg {
+  width: 18px;
+  height: 18px;
+  display: block;
+}
+.wv-tab:hover { background: var(--wv-color-aqua-300); }
+.wv-tab--active,
+.wv-tab--active:hover { background: var(--wv-color-aqua-300); }
+.wv-tab--active .wv-tab__icon { background: var(--wv-surface-action); }
+.wv-tab-strip__actions { display: flex; align-items: center; gap: var(--wv-space-2); flex-wrap: wrap; }
+.wv-tab-content { display: none; }
+.wv-tab-content--active { display: block; animation: wvFadeIn .2s ease; }
+@keyframes wvFadeIn { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ============================================================
+   5. ORGANISMS — BATCH STRIP
+   ============================================================ */
+.wv-batch-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--wv-space-4);
+  flex-wrap: wrap;
+  padding: var(--wv-space-4) var(--wv-space-5);
+  margin-bottom: var(--wv-space-5);
+  background: var(--wv-surface-card);
+  border-radius: var(--wv-radius-lg);
+  box-shadow: var(--wv-shadow-sm);
+}
+.wv-batch-strip__title {
+  font-size: 18px;
+  font-weight: 400;
+  letter-spacing: -0.014em;
+  color: var(--wv-text-default);
+  margin-bottom: 2px;
+}
+.wv-batch-strip__meta    { font-size: 12px; color: var(--wv-text-muted); }
+.wv-batch-strip__chips   { display: flex; flex-wrap: wrap; gap: var(--wv-space-2); flex: 1 1 260px; }
+.wv-batch-strip__actions { display: flex; gap: var(--wv-space-2); flex-wrap: wrap; }
+
+/* ============================================================
+   5. ORGANISMS — DROPZONE
+   ============================================================ */
+.wv-dropzone {
+  display: block;
+  padding: var(--wv-space-5) var(--wv-space-4);
+  background: var(--wv-surface-soft);
+  border: 1.5px dashed var(--wv-border-default);
+  border-radius: var(--wv-radius-md);
+  text-align: center;
+  cursor: pointer;
+  transition: border-color .2s, background-color .2s;
+}
+.wv-dropzone:hover,
+.wv-dropzone.is-dragover { border-color: var(--wv-surface-brand); background: var(--wv-color-white); }
+.wv-dropzone__title { display: block; font-size: 14px; color: var(--wv-text-default); margin-bottom: var(--wv-space-1); }
+.wv-dropzone__note  { font-size: 12px; color: var(--wv-text-muted); line-height: 1.4; }
+
+/* ============================================================
+   5. ORGANISMS — TABLE
+   ============================================================ */
+.wv-table-wrap {
+  overflow: auto;
+  background: var(--wv-surface-card);
+  border-radius: var(--wv-radius-lg);
+  border: 1px solid var(--wv-border-soft);
+}
+.wv-table { width: 100%; border-collapse: collapse; min-width: 900px; }
+.wv-table th,
+.wv-table td {
+  padding: 10px var(--wv-space-4);
+  text-align: left;
+  font-size: 13px;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--wv-border-soft);
+}
+.wv-table th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--wv-surface-soft);
+  color: var(--wv-text-default);
+  font-size: 10px;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  padding: 9px var(--wv-space-4);
+}
+.wv-table tbody tr:hover td { background: var(--wv-surface-soft); }
+.wv-table__totals td        { background: var(--wv-surface-soft); font-weight: 500; }
+.wv-table__drug strong      { display: block; color: var(--wv-text-default); margin-bottom: 2px; font-size: 14px; }
+.wv-table__drug span        { color: var(--wv-text-muted); font-size: 12px; }
+
+.wv-text-good { color: var(--wv-status-good); }
+.wv-text-bad  { color: var(--wv-status-bad); }
+.wv-text-warn { color: var(--wv-status-warn); }
+.wv-text-mono { font-family: var(--wv-font-mono); font-size: 14px; }
+.wv-nowrap    { white-space: nowrap; }
+
+/* Drug Library — narrower fixed cols */
+.wv-table--lib { table-layout: fixed; width: 100%; }
+.wv-table--lib col.col-action  { width: 80px; }
+.wv-table--lib col.col-drug    { width: 22%; }
+.wv-table--lib col.col-generic { width: 30%; }
+.wv-table--lib col.col-ndc     { width: 130px; }
+.wv-table--lib col.col-wac     { width: 100px; }
+.wv-table--lib col.col-class   { width: 18%; }
+
+/* Drug Library Calculator (Step 2B) — fixed grid, compact cells */
+.wv-table--calc { table-layout: fixed; width: 100%; min-width: 0; }
+.wv-table--calc th {
+  text-align: center;
+  white-space: normal;
+  line-height: 1.15;
+  font-size: 12px;
+  padding: var(--wv-space-2) var(--wv-space-1);
+}
+.wv-table--calc td {
+  text-align: center;
+  padding: var(--wv-space-2) var(--wv-space-1);
+  overflow: hidden;
+}
+.wv-table--calc td.wv-table__drug-cell { text-align: left; }
+.wv-table--calc td.wv-table__drug-cell strong { font-size: 14px; line-height: 1.15; }
+.wv-table--calc td.wv-text-mono { font-size: 12px; word-break: break-all; }
+.wv-table--calc td .wv-input {
+  width: 100%;
+  min-width: 0;
+  font-size: 14px;
+  padding: var(--wv-space-2) 0;
+  text-align: center;
+}
+
+/* inline-edit overlay (decorative — input shows raw value) */
+.wv-fmt-cell { position: relative; }
+.wv-fmt-cell .wv-input { background: transparent; position: relative; z-index: 1; }
+
+/* ============================================================
+   5. ORGANISMS — BARS (horizontal chart)
+   ============================================================ */
+.wv-bars { display: grid; gap: var(--wv-space-3); margin-top: var(--wv-space-3); }
+.wv-bar-row {
+  display: grid;
+  grid-template-columns: 120px 1fr auto;
+  align-items: center;
+  gap: var(--wv-space-3);
+  font-size: 14px;
+}
+.wv-bar-track {
+  height: 8px;
+  background: var(--wv-surface-soft);
+  border-radius: var(--wv-radius-pill);
+  overflow: hidden;
+  position: relative;
+}
+.wv-bar-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: var(--wv-radius-pill);
+  background: var(--wv-surface-action);
+}
+
+/* ============================================================
+   5. ORGANISMS — ALERTS LIST
+   ============================================================ */
+.wv-alerts { display: grid; gap: var(--wv-space-2); margin-top: var(--wv-space-3); }
+.wv-alert {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--wv-space-2);
+  padding: var(--wv-space-3) var(--wv-space-4);
+  border-radius: var(--wv-radius-md);
+  background: var(--wv-surface-soft);
+}
+.wv-alert__title { display: block; margin-bottom: var(--wv-space-1); font-size: 14px; color: var(--wv-text-default); }
+
+/* ============================================================
+   5. ORGANISMS — FINANCIAL SUMMARY TABLE
+   ============================================================ */
+.wv-fs-table { width: 100%; border-collapse: collapse; }
+.wv-fs-table td {
+  padding: var(--wv-space-3) var(--wv-space-4);
+  border-bottom: 1px solid var(--wv-border-soft);
+  font-size: 14px;
+  background: var(--wv-surface-card);
+}
+.wv-fs-table tr:last-child td { border-bottom: none; }
+.wv-fs-table td:first-child   { color: var(--wv-text-default); }
+.wv-fs-table td:last-child    { text-align: right; }
+.wv-fs-table__head td {
+  background: var(--wv-surface-soft);
+  color: var(--wv-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.357em;
+  font-size: 14px;
+}
+.wv-fs-table__total td { background: var(--wv-surface-soft); }
+
+/* ============================================================
+   5. ORGANISMS — ASSUMPTION SECTION
+   ============================================================ */
+.wv-assumptions { display: flex; flex-direction: column; gap: var(--wv-space-5); }
+.wv-assumption {
+  padding: var(--wv-space-5);
+  background: var(--wv-surface-soft);
+  border-radius: var(--wv-radius-lg);
+}
+.wv-assumption__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--wv-space-3);
+  margin-bottom: var(--wv-space-4);
+  flex-wrap: wrap;
+}
+.wv-assumption__header p {
+  margin-top: var(--wv-space-1);
+  color: var(--wv-text-muted);
+  font-size: 14px;
+  line-height: 1.4;
+}
+.wv-risk-control { display: flex; align-items: flex-end; gap: var(--wv-space-2); flex-wrap: wrap; }
+.wv-risk-control > div { width: 140px; }
+
+/* ============================================================
+   5. ORGANISMS — NOTIFICATION
+   ============================================================ */
+.wv-notif {
+  position: fixed;
+  bottom: var(--wv-space-6);
+  right: var(--wv-space-6);
+  z-index: var(--wv-z-notif);
+  padding: var(--wv-space-3) var(--wv-space-5);
+  background: var(--wv-color-black);
+  color: var(--wv-color-white);
+  border-radius: var(--wv-radius-md);
+  font-size: 14px;
+  box-shadow: var(--wv-shadow-md);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all .25s;
+  pointer-events: none;
+}
+.wv-notif.is-visible { opacity: 1; transform: translateY(0); }
+
+/* ============================================================
+   6. LAYOUT
+   ============================================================ */
+.wv-stack     { display: grid; gap: var(--wv-space-5); }
+.wv-split     { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: var(--wv-space-5); align-items: start; }
+.wv-triple    { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--wv-space-5); }
+.wv-grid-2    { display: grid; grid-template-columns: 1fr 1fr; gap: var(--wv-space-3); }
+.wv-grid-3    { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--wv-space-3); }
+.wv-grid-4    { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--wv-space-3); }
+.wv-grid-5    { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--wv-space-3); }
+.wv-grid-auto { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: var(--wv-space-3); }
+
+.wv-assumption-grid {
+  display: grid;
+  grid-template-columns: 1.4fr repeat(3, minmax(110px, 1fr)) auto;
+  gap: var(--wv-space-3);
+  align-items: end;
+}
+
+.wv-batch-list { display: grid; gap: var(--wv-space-2); max-height: 380px; overflow: auto; margin: var(--wv-space-3) 0; }
+.wv-detail-panel { padding: var(--wv-space-4); margin-top: var(--wv-space-3); background: var(--wv-surface-soft); border-radius: var(--wv-radius-lg); }
+.wv-detail-grid  { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--wv-space-3); }
+
+.wv-section-divider { height: 1px; background: var(--wv-border-soft); margin: var(--wv-space-4) 0; }
+.wv-sticky          { position: sticky; top: var(--wv-space-5); }
+
+.wv-toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--wv-space-2);
+  flex-wrap: wrap;
+}
+.wv-tab-cta {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--wv-space-6);
+  padding: var(--wv-space-4) 0;
+}
+
+.wv-advanced-panel        { display: none; margin-top: var(--wv-space-4); padding-top: var(--wv-space-4); border-top: 1px solid var(--wv-border-soft); }
+.wv-advanced-panel--open  { display: block; }
+
+/* ============================================================
+   7. UTILITIES
+   ============================================================ */
+.wv-mt-0 { margin-top: 0; }
+.wv-mt-2 { margin-top: var(--wv-space-2); }
+.wv-mt-3 { margin-top: var(--wv-space-3); }
+.wv-mt-4 { margin-top: var(--wv-space-4); }
+.wv-mt-5 { margin-top: var(--wv-space-5); }
+.wv-mt-6 { margin-top: var(--wv-space-6); }
+.wv-mb-0 { margin-bottom: 0; }
+.wv-mb-2 { margin-bottom: var(--wv-space-2); }
+.wv-mb-3 { margin-bottom: var(--wv-space-3); }
+.wv-mb-4 { margin-bottom: var(--wv-space-4); }
+.wv-mb-5 { margin-bottom: var(--wv-space-5); }
+.wv-mb-6 { margin-bottom: var(--wv-space-6); }
+.wv-text-muted-sm { color: var(--wv-text-muted); font-size: 14px; line-height: 1.5; }
+.wv-text-center   { text-align: center; }
+.wv-button-row    { display: flex; gap: var(--wv-space-2); flex-wrap: wrap; margin-top: var(--wv-space-4); }
+.wv-hidden        { display: none !important; }
+
+/* ============================================================
+   8. RESPONSIVE — stack on tablet, split on desktop (>1100px)
+   ============================================================ */
+@media (max-width: 1100px) {
+  .wv-split,
+  .wv-triple,
+  .wv-assumption-grid,
+  .wv-detail-grid { grid-template-columns: 1fr; }
+  .wv-sticky      { position: static; }
+  .wv-grid-5      { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 840px) {
+  .wv-app          { padding: var(--wv-space-4); }
+  .wv-batch-strip  { flex-direction: column; align-items: flex-start; }
+  .wv-heading--h1  { font-size: 48px; }
+  .wv-heading--h2  { font-size: 24px; }
+  .wv-grid-5,
+  .wv-grid-4,
+  .wv-grid-3       { grid-template-columns: 1fr 1fr; }
+  .wv-tab-strip    { flex-direction: column; align-items: flex-start; }
+  .wv-tabs         { width: 100%; }
+}
+@media (max-width: 560px) {
+  .wv-grid-5,
+  .wv-grid-4,
+  .wv-grid-3,
+  .wv-grid-2       { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="wv-app" id="root">
+
+  <!-- TAB STRIP — icon-badged pill nav with Export/Reset on the right -->
+  <nav class="wv-tab-strip">
+    <div class="wv-tabs" role="tablist">
+      <button class="wv-tab wv-tab--active" data-tab="batch" onclick="showTab('batch')">
+        <span class="wv-tab__icon" aria-hidden="true">
+          <svg class="wv-tab__icon-svg" viewBox="0 0 36 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <g opacity="0.8">
+              <path d="M2.44 6.8h21.14a2.44 2.44 0 0 1 0 4.88H2.44A2.44 2.44 0 0 1 2.44 6.8Z" fill="#fff"/>
+              <path d="M21.96 14.12H4.07A4.07 4.07 0 0 0 0 18.18v3.26a4.07 4.07 0 0 0 4.07 4.06h17.89a4.07 4.07 0 0 0 4.06-4.06v-3.26a4.07 4.07 0 0 0-4.06-4.06Zm-11.39 8.13H4.88a.81.81 0 1 1 0-1.63h5.7a.81.81 0 1 1 0 1.63Zm4.07-3.25H4.88a.81.81 0 1 1 0-1.63h9.76a.81.81 0 1 1 0 1.63Z" fill="#fff"/>
+            </g>
+            <path d="M25.02 17.08a8.54 8.54 0 1 1 0-17.08 8.54 8.54 0 0 1 0 17.08Zm0-14.64a6.1 6.1 0 1 0 0 12.2 6.1 6.1 0 0 0 0-12.2Z" fill="#084142"/>
+            <path d="M34.78 19.52a1.21 1.21 0 0 1-.86-.36l-4.48-4.47a1.21 1.21 0 1 1 1.72-1.72l4.48 4.47a1.21 1.21 0 0 1-.86 2.08Z" fill="#084142"/>
+            <path d="M25.02 12.61a.81.81 0 0 1-.81-.81V5.29a.81.81 0 1 1 1.62 0v6.51a.81.81 0 0 1-.81.81Z" fill="#084142"/>
+            <path d="M28.27 9.35h-6.51a.81.81 0 1 1 0-1.63h6.51a.81.81 0 1 1 0 1.63Z" fill="#084142"/>
+          </svg>
+        </span>
+        <span class="wv-tab__label">01 Select Drugs</span>
+      </button>
+      <button class="wv-tab" data-tab="assumptions" onclick="showTab('assumptions')">
+        <span class="wv-tab__icon" aria-hidden="true">
+          <svg class="wv-tab__icon-svg" viewBox="0 0 33 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path opacity="0.25" d="M1 3.76h30.72a1.02 1.02 0 1 1 0 2.05H1a1.02 1.02 0 1 1 0-2.05Z" fill="#084142"/>
+            <path opacity="0.25" d="M1 11.61h30.72a1.02 1.02 0 1 1 0 2.05H1a1.02 1.02 0 1 1 0-2.05Z" fill="#084142"/>
+            <path opacity="0.25" d="M1 19.46h30.72a1.02 1.02 0 1 1 0 2.05H1a1.02 1.02 0 1 1 0-2.05Z" fill="#084142"/>
+            <circle cx="13.65" cy="4.78" r="4.78" fill="#fff" opacity="0.7"/>
+            <circle cx="24.58" cy="12.63" r="4.78" fill="#fff"/>
+            <circle cx="8.19" cy="20.48" r="4.78" fill="#fff" opacity="0.7"/>
+            <circle cx="13.65" cy="4.78" r="1.71" fill="#084142"/>
+            <circle cx="24.58" cy="12.63" r="1.71" fill="#084142"/>
+            <circle cx="8.19" cy="20.48" r="1.71" fill="#084142"/>
+          </svg>
+        </span>
+        <span class="wv-tab__label">02 Set Assumptions</span>
+      </button>
+      <button class="wv-tab" data-tab="results" onclick="showTab('results')">
+        <span class="wv-tab__icon" aria-hidden="true">
+          <svg class="wv-tab__icon-svg" viewBox="0 0 31 33" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path opacity="0.4" d="M6.88 24.64H2.6c-.97 0-1.75.78-1.75 1.75v4.44c0 .97.78 1.75 1.75 1.75h4.28c.96 0 1.75-.78 1.75-1.75v-4.44c0-.97-.79-1.75-1.75-1.75Z" fill="#fff"/>
+            <path opacity="0.65" d="M17.93 16.17H14a1.92 1.92 0 0 0-1.92 1.92v12.57c0 1.06.86 1.92 1.92 1.92h3.93a1.92 1.92 0 0 0 1.92-1.92V18.1a1.92 1.92 0 0 0-1.92-1.92Z" fill="#fff"/>
+            <path opacity="0.8" d="M29.08 7.39h-3.77a2 2 0 0 0-2 2v21.2a2 2 0 0 0 2 2h3.77a2 2 0 0 0 2-2V9.39a2 2 0 0 0-2-2Z" fill="#fff"/>
+            <path opacity="0.7" d="M0.85 24.39 9.73 17.56 18.60 10.74 27.48 3.91" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="27.48" cy="3.41" r="3.41" fill="#fff"/>
+            <path d="m25.75 4.24 1.73-1.72 1.72 1.72" stroke="#084142" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="wv-tab__label">03 Review Results</span>
+      </button>
+    </div>
+    <div class="wv-tab-strip__actions">
+      <button class="wv-btn wv-btn--link" onclick="exportCSV()">Export CSV</button>
+      <button class="wv-btn wv-btn--link" onclick="resetAll()">Reset</button>
+    </div>
+  </nav>
+
+  <!-- BATCH STRIP -->
+  <section class="wv-batch-strip">
+    <div>
+      <div class="wv-batch-strip__title" id="stripTitle">0 drugs selected</div>
+      <div class="wv-batch-strip__meta" id="stripMeta">Add drugs to begin modeling</div>
+    </div>
+    <div class="wv-batch-strip__chips" id="stripChips"></div>
+    <div class="wv-batch-strip__actions">
+      <button class="wv-btn wv-btn--ghost wv-btn--sm" onclick="showTab('batch',false)">Edit Drug Library</button>
+      <button class="wv-btn wv-btn--primary wv-btn--sm wv-hidden" id="viewResultsBtn" onclick="showTab('results',false)">View Results</button>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- TAB 1: SELECT DRUGS -->
+  <!-- ============================================================ -->
+  <section id="tab-batch" class="wv-tab-content wv-tab-content--active">
+    <div class="wv-split">
+      <div class="wv-stack">
+
+        <!-- Upload CSV -->
+        <div class="wv-card">
+          <div class="wv-card__header">
+            <div>
+              <span class="wv-eyebrow">Step 1: Load Option A</span>
+              <h2 class="wv-heading wv-heading--h2">Upload Drug File</h2>
+            </div>
+            <span class="wv-chip wv-chip--info">CSV or Excel-exported CSV</span>
+          </div>
+          <div class="wv-dropzone" id="dropzone" onclick="document.getElementById('fileInput').click()" ondrop="handleDrop(event)" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)">
+            <strong class="wv-dropzone__title">Drop an Excel or CSV file here or click to browse</strong>
+            <div class="wv-dropzone__note">Use the template below. Required: Drug Name, WAC Per Pack &nbsp;·&nbsp; Other columns are optional and can also be entered in the Drug Library Calculator</div>
+          </div>
+          <input type="file" id="fileInput" accept=".xlsx,.xls,.csv" class="wv-hidden" onchange="handleFile(event)">
+          <div id="uploadMsg" class="wv-mt-2"></div>
+          <div class="wv-button-row">
+            <button class="wv-btn wv-btn--primary wv-btn--sm" onclick="downloadTemplate()">Download Template</button>
+          </div>
+        </div>
+
+        <!-- Add Manually -->
+        <div class="wv-card">
+          <div class="wv-card__header">
+            <div>
+              <span class="wv-eyebrow">Step 1: Load Option B</span>
+              <h2 class="wv-heading wv-heading--h2">Add Drug Manually</h2>
+            </div>
+          </div>
+          <div class="wv-grid-2">
+            <div class="wv-field"><label class="wv-label">Drug Name *</label><input class="wv-input" id="m_drug" placeholder="e.g. Biktarvy"></div>
+            <div class="wv-field"><label class="wv-label">Generic Name</label><input class="wv-input" id="m_generic" placeholder="e.g. bictegravir/emtricitabine/..."></div>
+            <div class="wv-field"><label class="wv-label">NDC</label><input class="wv-input" id="m_ndc" placeholder="e.g. 61958-2547-03"></div>
+            <div class="wv-field"><label class="wv-label">WAC Pack Price *</label><input class="wv-input" id="m_wac" type="text" inputmode="decimal" data-fmt="currency" placeholder="e.g. $4,216.10"></div>
+            <div class="wv-field"><label class="wv-label">Therapeutic Class</label><input class="wv-input" id="m_class" placeholder="e.g. HIV"></div>
+          </div>
+          <div class="wv-button-row">
+            <button class="wv-btn wv-btn--primary wv-btn--sm" onclick="addManual()">Add to Drug Library</button>
+            <button class="wv-btn wv-btn--ghost wv-btn--sm" onclick="clearManualForm()">Clear</button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Selected Drugs Sidebar -->
+      <div class="wv-card wv-card--soft wv-sticky">
+        <div class="wv-card__header">
+          <div>
+            <span class="wv-eyebrow">Current Drug Library</span>
+            <h2 class="wv-heading wv-heading--h2">Selected Drugs</h2>
+          </div>
+          <span class="wv-chip wv-chip--info" id="batchCountChip">0 selected</span>
+        </div>
+        <input class="wv-input wv-mb-3" placeholder="Search within drug library" id="batchSearch" oninput="renderBatchList()">
+        <div class="wv-batch-list" id="batchList">
+          <div class="wv-text-muted-sm">No drugs selected yet.</div>
+        </div>
+        <div class="wv-grid-3 wv-mt-3" id="batchSummaryBoxes">
+          <div class="wv-stat"><div class="wv-stat__label">340B Volume</div><div class="wv-stat__value" id="sb340b">0</div></div>
+          <div class="wv-stat"><div class="wv-stat__label">WAC Volume</div><div class="wv-stat__value" id="sbNon">0</div></div>
+          <div class="wv-stat"><div class="wv-stat__label">Total Volume</div><div class="wv-stat__value" id="sbTotal">0</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Drug Library -->
+    <div class="wv-card wv-mt-5" id="libraryCard">
+      <div class="wv-card__header">
+        <div>
+          <span class="wv-eyebrow">Drug Library</span>
+          <h2 class="wv-heading wv-heading--h2">Available Drugs</h2>
+        </div>
+        <div class="wv-toolbar">
+          <input class="wv-input wv-input--search" placeholder="Search drug name, NDC, class…" id="libSearch" oninput="renderLibrary()">
+          <span class="wv-chip" id="libCount">0 drugs</span>
+          <button class="wv-btn wv-btn--primary wv-btn--sm" onclick="addAllDrugs()">Add All Drugs</button>
+          <button class="wv-btn wv-btn--ghost wv-btn--sm" onclick="clearLibrary()">Clear Library</button>
+        </div>
+      </div>
+      <div class="wv-table-wrap">
+        <table class="wv-table wv-table--lib">
+          <colgroup>
+            <col class="col-action"><col class="col-drug"><col class="col-generic">
+            <col class="col-ndc"><col class="col-wac">
+            <col class="col-class">
+          </colgroup>
+          <thead><tr>
+            <th>Action</th><th>Drug Name</th><th>Generic Name</th>
+            <th class="wv-nowrap">NDC</th><th>WAC</th>
+            <th>Class</th>
+          </tr></thead>
+          <tbody id="libBody"><tr><td colspan="6" class="wv-text-center wv-text-muted-sm">Upload a file or add drugs manually to build the Drug Library.</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="wv-tab-cta">
+      <button class="wv-btn wv-btn--primary" onclick="showTab('assumptions',true)">Next: Set Assumptions</button>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- TAB 2: SET ASSUMPTIONS -->
+  <!-- ============================================================ -->
+  <section id="tab-assumptions" class="wv-tab-content">
+    <div class="wv-stack">
+
+      <!-- Shared Assumptions -->
+      <div class="wv-card">
+        <div class="wv-card__header">
+          <div>
+            <span class="wv-eyebrow">Step 2A</span>
+            <h2 class="wv-heading wv-heading--h2">Pricing and Cost Build</h2>
+          </div>
+          <span class="wv-chip wv-chip--success">Apply to all drugs in drug library</span>
+        </div>
+        <div class="wv-assumptions">
+
+          <div class="wv-assumption">
+            <div class="wv-assumption__header">
+              <div>
+                <h3 class="wv-heading wv-heading--h3">1. Build Revenue</h3>
+                <p>Apply a global AWP plus/minus percentage to set reimbursement per pack for every drug. AWP per pack defaults to WAC × 1.2 unless a drug's AWP is entered manually. Leave this blank to keep each drug's existing Revenue Per Pack.</p>
+              </div>
+              <span class="wv-chip wv-chip--info">Revenue side</span>
+            </div>
+            <div class="wv-grid-2">
+              <div class="wv-field"><label class="wv-label">AWP +/- % (Revenue)</label><input class="wv-input" type="text" inputmode="decimal" data-fmt="percent" id="g_awp" placeholder="e.g. -16.00%" oninput="syncGlobals()"></div>
+            </div>
+          </div>
+
+          <div class="wv-assumption">
+            <div class="wv-assumption__header">
+              <div>
+                <h3 class="wv-heading wv-heading--h3">2. Build Cost</h3>
+                <p>Estimate acquisition cost separately for non-340B and 340B volume. Use row-level values when known drug-specific costs are available.</p>
+              </div>
+              <span class="wv-chip wv-chip--info">Cost side</span>
+            </div>
+            <div class="wv-grid-2">
+              <div class="wv-field"><label class="wv-label">WAC +/- % (Non-340B Cost)</label><input class="wv-input" type="text" inputmode="decimal" data-fmt="percent" id="g_wac_disc" placeholder="e.g. -3.00%" oninput="syncGlobals()"></div>
+              <div class="wv-field"><label class="wv-label">340B Cost as % of WAC</label><input class="wv-input" type="text" inputmode="decimal" data-fmt="percent" id="g_340b" placeholder="e.g. 50.00%" oninput="syncGlobals()"></div>
+            </div>
+          </div>
+
+          <div class="wv-assumption">
+            <div class="wv-assumption__header">
+              <div>
+                <h3 class="wv-heading wv-heading--h3">3. Build Volume Mix</h3>
+                <p>Split each drug's total volume between 340B and non-340B. Applying this rebalances every drug's 340B / non-340B packs while keeping each drug's total volume unchanged.</p>
+              </div>
+              <span class="wv-chip wv-chip--info">Volume side</span>
+            </div>
+            <div class="wv-grid-2">
+              <div class="wv-field"><label class="wv-label">340B % of Volume</label><input class="wv-input" type="text" inputmode="decimal" data-fmt="percent" id="g_vol340b_pct" placeholder="e.g. 60.00%" oninput="syncGlobals()"></div>
+            </div>
+          </div>
+
+        </div>
+        <div class="wv-button-row">
+          <button class="wv-btn wv-btn--primary" onclick="applyToAll()">Apply Pricing and Cost Build to All</button>
+        </div>
+        <div class="wv-button-row">
+          <button class="wv-btn wv-btn--ghost" onclick="showTab('batch',false)">Back to Drug Library</button>
+          <button class="wv-btn wv-btn--brand" onclick="goToResults()">Go to Results</button>
+        </div>
+      </div>
+
+      <!-- Drug Library Calculator table -->
+      <div class="wv-card wv-hidden" id="batchCalcCard">
+        <div class="wv-card__header">
+          <div>
+            <span class="wv-eyebrow">Step 2B</span>
+            <h2 class="wv-heading wv-heading--h2">Drug Library Calculator</h2>
+          </div>
+          <span class="wv-chip" id="batchCalcCount">0 drugs</span>
+        </div>
+        <div class="wv-table-wrap">
+          <table id="batchCalcTable" class="wv-table wv-table--calc">
+            <colgroup>
+              <col style="width:11%"><col style="width:7%"><col style="width:6%">
+              <col style="width:7%"><col style="width:7%"><col style="width:8%">
+              <col style="width:6%"><col style="width:8%"><col style="width:8%">
+              <col style="width:6%"><col style="width:8%"><col style="width:6%">
+              <col style="width:7%"><col style="width:5%">
+            </colgroup>
+            <thead><tr>
+              <th>Drug</th>
+              <th>NDC</th>
+              <th>Class</th>
+              <th>Non-340B Volume (packs)</th>
+              <th>340B Volume (packs)</th>
+              <th>AWP Per Pack</th>
+              <th>AWP +/- % (Revenue)</th>
+              <th>Revenue Per Pack</th>
+              <th>WAC Pack Price</th>
+              <th>WAC +/- % (Non-340B Cost)</th>
+              <th>Non-340B Cost Override</th>
+              <th>340B Cost as % of WAC</th>
+              <th>340B Pack Price Override</th>
+              <th>Remove</th>
+            </tr></thead>
+            <tbody id="batchCalcBody"></tbody>
+          </table>
+        </div>
+        <div class="wv-button-row">
+          <button class="wv-btn wv-btn--brand" onclick="goToResults()">Go to Results</button>
+        </div>
+      </div>
+
+      <!-- Context cards -->
+      <div class="wv-triple">
+        <div class="wv-card">
+          <span class="wv-eyebrow">Summary</span>
+          <h3 class="wv-heading wv-heading--h3">Drug Library Context</h3>
+          <div class="wv-grid-3 wv-mt-3">
+            <div class="wv-stat"><div class="wv-stat__label">Drugs</div><div class="wv-stat__value" id="ctx_drugs">0</div></div>
+            <div class="wv-stat"><div class="wv-stat__label">340B Vol</div><div class="wv-stat__value" id="ctx_340b">—</div></div>
+            <div class="wv-stat"><div class="wv-stat__label">Non-340B</div><div class="wv-stat__value" id="ctx_non">—</div></div>
+          </div>
+        </div>
+        <div class="wv-card">
+          <span class="wv-eyebrow">Reminder</span>
+          <h3 class="wv-heading wv-heading--h3">What Changes Here</h3>
+          <p class="wv-text-muted-sm wv-mt-2">These assumptions affect revenue, 340B cost estimates, and non-340B economics for every drug in the drug library unless a row-level value is entered in the Drug Library Calculator.</p>
+        </div>
+        <div class="wv-card">
+          <span class="wv-eyebrow">Formula</span>
+          <h3 class="wv-heading wv-heading--h3">How It Calculates</h3>
+          <p class="wv-text-muted-sm wv-mt-2"><strong>Revenue/pack</strong> = AWP per pack × (1 + AWP +/- % / 100) unless revenue is overridden<br><strong>340B cost/pack</strong> = WAC × 340B Cost as % of WAC<br><strong>Non-340B cost</strong> = WAC × (1 + WAC +/- %)</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- TAB 3: REVIEW RESULTS -->
+  <!-- ============================================================ -->
+  <section id="tab-results" class="wv-tab-content">
+    <div class="wv-stack">
+
+      <!-- Overview KPIs -->
+      <div class="wv-card">
+        <div class="wv-card__header">
+          <div>
+            <span class="wv-eyebrow">Drug Library Results</span>
+            <h2 class="wv-heading wv-heading--h2">Overview</h2>
+          </div>
+          <button class="wv-btn wv-btn--ghost wv-btn--sm" onclick="showTab('batch',false)">Edit Drug Library</button>
+        </div>
+        <div class="wv-grid-auto">
+          <div class="wv-stat wv-stat--kpi"><div class="wv-stat__label">Drugs</div><div class="wv-stat__value" id="r_drugs">—</div><small class="wv-stat__sub">Active in run</small></div>
+          <div class="wv-stat wv-stat--kpi"><div class="wv-stat__label">340B Volume</div><div class="wv-stat__value" id="k_340b">—</div><small class="wv-stat__sub" id="k_340b_pct"></small></div>
+          <div class="wv-stat wv-stat--kpi"><div class="wv-stat__label">Non-340B Volume</div><div class="wv-stat__value" id="k_non">—</div><small class="wv-stat__sub" id="k_non_pct"></small></div>
+          <div class="wv-stat wv-stat--kpi"><div class="wv-stat__label">Total Volume</div><div class="wv-stat__value" id="k_total">—</div><small class="wv-stat__sub">All drugs</small></div>
+          <div class="wv-stat wv-stat--kpi"><div class="wv-stat__label">340B Share</div><div class="wv-stat__value" id="k_share">—</div><small class="wv-stat__sub">Of total volume</small></div>
+          <div class="wv-stat wv-stat--kpi"><div class="wv-stat__label">Margin %</div><div class="wv-stat__value wv-stat__value--good" id="k_margin">—</div><small class="wv-stat__sub wv-text-good" id="k_gm_total"></small></div>
+        </div>
+      </div>
+
+      <!-- Insight grid -->
+      <div class="wv-triple wv-hidden" id="insightGrid">
+        <!-- Top contributors -->
+        <div class="wv-card">
+          <div class="wv-card__header">
+            <div>
+              <span class="wv-eyebrow">Insight</span>
+              <h3 class="wv-heading wv-heading--h3">Top Margin Contributors</h3>
+            </div>
+            <span class="wv-chip" id="topN">Top 5</span>
+          </div>
+          <div class="wv-bars" id="topBars"></div>
+          <div class="wv-section-divider"></div>
+          <div class="wv-card__header">
+            <div>
+              <span class="wv-eyebrow">Insight</span>
+              <h3 class="wv-heading wv-heading--h3">Lowest Margin Contributors</h3>
+            </div>
+            <span class="wv-chip" id="bottomN">Bottom 5</span>
+          </div>
+          <div class="wv-bars" id="bottomBars"></div>
+        </div>
+        <!-- Risk alerts -->
+        <div class="wv-card">
+          <div class="wv-card__header">
+            <div>
+              <span class="wv-eyebrow">Insight</span>
+              <h3 class="wv-heading wv-heading--h3">Margin Risk Alerts</h3>
+            </div>
+            <div class="wv-risk-control">
+              <div class="wv-field">
+                <label class="wv-label">At-Risk Threshold %</label>
+                <input class="wv-input" type="text" inputmode="decimal" data-fmt="percent" id="riskThreshold" data-raw="10" value="10" oninput="renderResults()" onchange="renderResults()">
+              </div>
+            </div>
+          </div>
+          <div class="wv-alerts" id="riskAlerts"></div>
+        </div>
+        <!-- Financial summary -->
+        <div class="wv-card">
+          <div class="wv-card__header">
+            <div>
+              <span class="wv-eyebrow">Insight</span>
+              <h3 class="wv-heading wv-heading--h3">Financial Summary</h3>
+            </div>
+            <span class="wv-chip">Drug Library P&amp;L</span>
+          </div>
+          <span class="wv-eyebrow wv-eyebrow--muted">Overall</span>
+          <div class="wv-grid-4 wv-mt-2">
+            <div class="wv-stat wv-stat--mini"><div class="wv-stat__label">Revenue</div><div class="wv-stat__value" id="fs_rev">—</div></div>
+            <div class="wv-stat wv-stat--mini"><div class="wv-stat__label">Total Cost</div><div class="wv-stat__value" id="fs_cost">—</div></div>
+            <div class="wv-stat wv-stat--mini"><div class="wv-stat__label">Total Margin</div><div class="wv-stat__value wv-stat__value--good" id="fs_gm">—</div></div>
+            <div class="wv-stat wv-stat--mini"><div class="wv-stat__label">Margin %</div><div class="wv-stat__value wv-stat__value--good" id="fs_pct">—</div></div>
+          </div>
+          <div class="wv-section-divider"></div>
+          <span class="wv-eyebrow wv-eyebrow--muted">Non-340B channel</span>
+          <div class="wv-grid-3 wv-mt-2">
+            <div class="wv-stat wv-stat--mini"><div class="wv-stat__label">Revenue</div><div class="wv-stat__value" id="fs_non_rev">—</div></div>
+            <div class="wv-stat wv-stat--mini"><div class="wv-stat__label">Margin</div><div class="wv-stat__value wv-stat__value--good" id="fs_non_gm">—</div></div>
+            <div class="wv-stat wv-stat--mini"><div class="wv-stat__label">Margin %</div><div class="wv-stat__value wv-stat__value--good" id="fs_non_pct">—</div></div>
+          </div>
+          <div class="wv-section-divider"></div>
+          <span class="wv-eyebrow wv-eyebrow--muted">340B channel</span>
+          <div class="wv-grid-3 wv-mt-2">
+            <div class="wv-stat wv-stat--mini"><div class="wv-stat__label">Revenue</div><div class="wv-stat__value" id="fs_340b_rev">—</div></div>
+            <div class="wv-stat wv-stat--mini"><div class="wv-stat__label">Margin</div><div class="wv-stat__value wv-stat__value--good" id="fs_340b_gm">—</div></div>
+            <div class="wv-stat wv-stat--mini"><div class="wv-stat__label">Margin %</div><div class="wv-stat__value wv-stat__value--good" id="fs_340b_pct">—</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Therapeutic Class Report -->
+      <div class="wv-card wv-hidden" id="classReportCard">
+        <div class="wv-card__header">
+          <div>
+            <span class="wv-eyebrow">Insight</span>
+            <h2 class="wv-heading wv-heading--h2">Therapeutic Class Summary</h2>
+          </div>
+          <span class="wv-chip">Grouped by class</span>
+        </div>
+        <div class="wv-table-wrap">
+          <table class="wv-table">
+            <thead><tr>
+              <th>Therapeutic Class</th>
+              <th>Drug Count</th>
+              <th>Total Volume</th>
+              <th>Total Revenue</th>
+              <th>Total Cost</th>
+              <th>Total Margin</th>
+              <th>Margin %</th>
+            </tr></thead>
+            <tbody id="classReportBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Results Table -->
+      <div class="wv-card wv-hidden" id="resultsCard">
+        <div class="wv-card__header">
+          <div>
+            <span class="wv-eyebrow">Step 3</span>
+            <h2 class="wv-heading wv-heading--h2">Results Table</h2>
+          </div>
+          <div class="wv-batch-strip__actions">
+            <button class="wv-btn wv-btn--ghost wv-btn--sm" onclick="toggleAdvanced()">Standard / Advanced</button>
+            <button class="wv-btn wv-btn--brand wv-btn--sm" onclick="exportResultsCSV()">Export Results CSV</button>
+          </div>
+        </div>
+        <div class="wv-table-wrap">
+          <table class="wv-table" id="resultsTable" style="min-width:1000px;">
+            <thead><tr>
+              <th>Drug</th><th>NDC</th><th>Class</th>
+              <th>340B Vol</th><th>Non-340B Vol</th>
+              <th>Revenue/Pack</th><th>340B Cost/Pack</th><th>Non-340B Cost/Pack</th>
+              <th class="wv-adv-col">340B Revenue</th><th class="wv-adv-col">Non-340B Rev</th>
+              <th class="wv-adv-col">340B Margin</th><th class="wv-adv-col">Non-340B Margin</th>
+              <th>Total Revenue</th><th>Total Cost</th><th>Total Margin</th><th>Margin %</th>
+              <th class="wv-adv-col">WAC</th>
+            </tr></thead>
+            <tbody id="resultsBody"></tbody>
+          </table>
+        </div>
+        <div class="wv-button-row">
+          <button class="wv-btn wv-btn--ghost wv-btn--sm" onclick="showTab('assumptions',false)">Back to Assumptions</button>
+          <button class="wv-btn wv-btn--brand wv-btn--sm" onclick="exportResultsCSV()">Export Results CSV</button>
+        </div>
+      </div>
+
+      <div id="resultsEmpty" class="wv-card">
+        <p class="wv-text-muted-sm">Add drugs to the drug library (Tab 1) and set assumptions (Tab 2). Results calculate automatically as you make changes — use "Go to Results" to jump here anytime.</p>
+      </div>
+
+    </div>
+  </section>
+
+</div><!-- /.wv-app -->
+<div class="wv-notif" id="notif"></div>
+
+<script>
+// ================================================================
+// STATE
+// ================================================================
+let library = [];   // all drugs in the drug library
+let batch = [];     // indices into library[] that are in the drug library
+let results = [];   // calculated results array
+let isAdvanced = false;
+let awpFactor = 1.20; // default AWP factor
+
+
+// Per-row overrides stored by library index
+let rowOverrides = {}; // { libIdx: {vol340b, volNon, awpDisc, wacDisc, factor340b, revOverride, wacOverride, price340bOverride, awpFactor} }
+
+// ================================================================
+// UTILS
+// ================================================================
+const $ = id => document.getElementById(id);
+
+// --- Display formatters ---
+// Currency: $#,##0.00
+function fmt$(n){if(n===''||n==null||isNaN(n))return'—';return'$'+Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+// Currency, no decimals: $#,##0 (for large aggregate dollar amounts)
+function fmt$0(n){if(n===''||n==null||isNaN(n))return'—';return'$'+Math.round(Number(n)).toLocaleString('en-US',{maximumFractionDigits:0});}
+// Percent: #,##0.00%
+function fmtPct(n){if(n===''||n==null||isNaN(n))return'—';return Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+'%';}
+// Percent (1 decimal — legacy, kept for compatibility but now standardized to 2)
+function fmtPct1(n){return fmtPct(n);}
+// Integer count: #,##0 (no decimals — for whole-unit volumes, drug counts, pack counts)
+function fmtN(n){if(n===''||n==null||isNaN(n))return'—';return Number(n).toLocaleString('en-US',{maximumFractionDigits:0});}
+// Decimal number: #,##0.00 (for things like AWP Factor where decimals matter)
+function fmtN2(n){if(n===''||n==null||isNaN(n))return'—';return Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+// Compact dollar shorthand for chart labels: $1.23M / $123K / $123
+function fmt$Compact(n){if(n==null||isNaN(n))return'—';const a=Math.abs(n);const s=n<0?'-':'';if(a>=1e6)return s+'$'+(a/1e6).toFixed(2)+'M';if(a>=1e3)return s+'$'+(a/1e3).toFixed(1)+'K';return s+'$'+a.toFixed(0);}
+
+function norm(v,def=0){const n=parseFloat(v);return isNaN(n)?def:n;}
+function normNDC(s){return(s||'').replace(/[^0-9]/g,'').padStart(11,'0');}
+
+// --- Formatted input helper ---
+// Inputs use type="text" inputmode="decimal" data-fmt="currency|percent|integer|decimal".
+// While focused: shows raw editable number (e.g. "4216.10").
+// When blurred: shows formatted display (e.g. "$4,216.10" or "16.00%").
+// The input's .value while blurred is the formatted string for display,
+// but reads via inputVal() always return the underlying numeric value.
+function inputVal(el){
+  if(!el)return'';
+  // When focused, the visible value IS the raw editable text (possibly mid-edit).
+  // When blurred, the visible value is the formatted display — use dataset.raw instead.
+  if(document.activeElement===el){
+    return String(el.value||'').replace(/[$,%\s]/g,'');
+  }
+  const raw=el.dataset.raw;
+  if(raw!==undefined&&raw!=='')return raw;
+  return String(el.value||'').replace(/[$,%\s]/g,'');
+}
+function formatInputDisplay(el){
+  const fmt=el.dataset.fmt;
+  const raw=el.dataset.raw;
+  if(raw===undefined||raw===''){el.value='';return;}
+  const n=parseFloat(raw);
+  if(isNaN(n)){el.value='';return;}
+  if(fmt==='currency')el.value=fmt$(n);
+  else if(fmt==='percent')el.value=fmtPct(n);
+  else if(fmt==='integer')el.value=fmtN(n);
+  else if(fmt==='decimal')el.value=fmtN2(n);
+  else el.value=String(n);
+}
+function showRawInput(el){
+  // Reveal the raw number for editing
+  if(el.dataset.raw!==undefined&&el.dataset.raw!=='')el.value=el.dataset.raw;
+  else el.value='';
+}
+function initFormattedInput(el){
+  if(!el||el.dataset.fmtInit==='1')return;
+  el.dataset.fmtInit='1';
+  // Seed raw from current value if not set
+  if(el.dataset.raw===undefined){
+    const v=String(el.value||'').replace(/[$,%\s]/g,'');
+    el.dataset.raw = v;
+  }
+  formatInputDisplay(el);
+  el.addEventListener('focus',()=>{showRawInput(el);el.select();});
+  el.addEventListener('input',()=>{
+    // Keep dataset.raw in sync while typing so reads via inputVal during oninput handlers are correct
+    el.dataset.raw = String(el.value||'').replace(/[$,%\s]/g,'');
+  });
+  el.addEventListener('blur',()=>{
+    // Persist the typed raw value
+    const cleaned=String(el.value||'').replace(/[$,%\s]/g,'');
+    el.dataset.raw = cleaned;
+    formatInputDisplay(el);
+    // Fire a synthetic input event so listeners (e.g. syncGlobals) re-read
+    el.dispatchEvent(new Event('fmt-commit',{bubbles:true}));
+  });
+}
+function initAllFormattedInputs(root){
+  (root||document).querySelectorAll('input[data-fmt]').forEach(initFormattedInput);
+}
+// Set a formatted input's value programmatically (used by Apply-to-All, etc.)
+function setFormattedInput(el, val){
+  if(!el)return;
+  el.dataset.raw = (val===''||val==null||isNaN(val))?'':String(val);
+  if(document.activeElement===el)showRawInput(el);
+  else formatInputDisplay(el);
+}
+
+function notify(msg,dur=2800){const el=$('notif');el.textContent=msg;el.classList.add('is-visible');setTimeout(()=>el.classList.remove('is-visible'),dur);}
+
+// ================================================================
+// TAB NAVIGATION
+// ================================================================
+function showTab(name, scroll=true){
+  document.querySelectorAll('.wv-tab-content').forEach(s=>s.classList.remove('wv-tab-content--active'));
+  document.querySelectorAll('.wv-tab').forEach(b=>b.classList.remove('wv-tab--active'));
+  const sec=document.getElementById('tab-'+name);
+  const btn=document.querySelector('.wv-tab[data-tab="'+name+'"]');
+  if(sec)sec.classList.add('wv-tab-content--active');
+  if(btn)btn.classList.add('wv-tab--active');
+  if(scroll)window.scrollTo({top:0,behavior:'smooth'});
+  if(name==='assumptions')renderBatchCalc();
+  if(name==='results')renderResults();
+}
+
+// ================================================================
+// ADVANCED VIEW
+// ================================================================
+function toggleAdvanced(){
+  isAdvanced=!isAdvanced;
+  document.querySelector('.wv-app').classList.toggle('is-compact',!isAdvanced);
+}
+
+// ================================================================
+// LIBRARY MANAGEMENT
+// ================================================================
+// Helper: parse a CSV field that may be blank — returns null if blank/missing
+function csvNum(v){ if(v===undefined||v===null||String(v).trim()==='')return null; const n=parseFloat(v); return isNaN(n)?null:n; }
+
+function addToLibrary(drugs, autoBatch=false){
+  let addedToBatch=0;
+  drugs.forEach(d=>{
+    // Skip comment lines
+    if(String(d['Drug Name']||d.drug_name||'').startsWith('#'))return;
+    const norm_ndc=normNDC(String(d.ndc||d.NDC||d['NDC']||''));
+    const dup=library.findIndex(x=>normNDC(x.ndc)===norm_ndc&&norm_ndc!=='00000000000');
+    const entry={
+      drug_name:(d.drug_name||d['Drug Name']||'').trim(),
+      generic_name:(d.generic_name||d['Generic Name']||'').trim(),
+      ndc:String(d.ndc||d['NDC']||'').trim(),
+      wac:norm(d.wac||d['WAC Per Pack']||0),
+      therapeutic_class:(d.therapeutic_class||d['Therapeutic Class']||'').trim()
+    };
+    if(!entry.drug_name)return;
+    const libIdx = dup>=0 ? dup : library.length;
+    if(dup>=0){library[dup]=entry;}else{library.push(entry);}
+
+    // Import ONLY the template's columns. Any other column in the file is ignored.
+    const volNon   = csvNum(d['Non-340B Volume (packs)']);
+    const vol340b  = csvNum(d['340B Volume (packs)']);
+    const awpPack  = csvNum(d['AWP Per Pack']);
+    const revOv    = csvNum(d['Revenue Per Pack Override']);
+    const wacOv    = csvNum(d['Non-340B Pack Cost Override']);
+    const p340bOv  = csvNum(d['340B Pack Cost Override']);
+
+    const hasOverrides = [volNon,vol340b,awpPack,revOv,wacOv,p340bOv].some(v=>v!==null);
+    if(hasOverrides){
+      // Merge with anything already on the row (don't wipe manually entered data).
+      const existing = rowOverrides[libIdx] || {vol340b:0,volNon:0,awpPack:'',awpDisc:'',wacDisc:'',factor340b:'',revOverride:'',revManual:false,wacOverride:'',price340bOverride:'',awpFactor:1.20};
+      if(volNon   !== null) existing.volNon           = volNon;
+      if(vol340b  !== null) existing.vol340b          = vol340b;
+      if(awpPack  !== null) existing.awpPack          = awpPack;
+      // Revenue Per Pack Override is an explicit, locked dollar value when provided.
+      if(revOv    !== null){ existing.revOverride = revOv; existing.revManual = true; }
+      if(wacOv    !== null) existing.wacOverride      = wacOv;
+      if(p340bOv  !== null) existing.price340bOverride= p340bOv;
+      rowOverrides[libIdx] = existing;
+
+      // Do not automatically add uploaded drugs to the selected modeling list.
+      // Uploaded drugs should appear in the Drug Library as available, and the user can
+      // choose individual drugs or click Add All Drugs.
+      // Keep addedToBatch at zero for backward-compatible upload messaging.
+    }
+  });
+  renderLibrary();renderBatchStrip();
+  $('libCount').textContent=library.length+' drug'+(library.length!==1?'s':'');
+  return addedToBatch;
+}
+
+function clearLibrary(){
+  if(!confirm('Clear all drugs from the Drug Library? This will also clear the modeling list and results.'))return;
+  library=[];batch=[];rowOverrides={};results=[];
+  renderLibrary();renderBatchList();renderBatchStrip();renderBatchCalc();
+  notify('Library cleared');
+}
+
+function renderLibrary(){
+  const q=($('libSearch').value||'').toLowerCase();
+  const rows=library.map((d,i)=>({d,i})).filter(({d})=>
+    !q||d.drug_name.toLowerCase().includes(q)||
+    (d.ndc||'').includes(q)||(d.therapeutic_class||'').toLowerCase().includes(q)||
+    (d.generic_name||'').toLowerCase().includes(q)
+  );
+  const inBatch=new Set(batch);
+  $('libBody').innerHTML=rows.length===0
+    ?'<tr><td colspan="6" class="wv-text-center wv-text-muted-sm">No drugs found.</td></tr>'
+    :rows.map(({d,i})=>`<tr>
+      <td>${inBatch.has(i)
+        ?'<span class="wv-chip wv-chip--success">Added</span>'
+        :`<button class="wv-btn wv-btn--primary wv-btn--sm" onclick="addToBatch(${i})">Add</button>`}
+      </td>
+      <td>${esc(d.drug_name)}</td>
+      <td class="wv-text-muted-sm">${esc(d.generic_name)}</td>
+      <td class="wv-text-mono wv-nowrap">${esc(d.ndc)}</td>
+      <td>${fmt$(d.wac)}</td>
+      <td>${esc(d.therapeutic_class)}</td>
+    </tr>`).join('');
+  $('libCount').textContent=library.length+' drug'+(library.length!==1?'s':'');
+}
+
+function esc(s){return(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+// ================================================================
+// BATCH MANAGEMENT
+// ================================================================
+function addToBatch(idx){
+  if(batch.includes(idx))return;
+  batch.push(idx);
+  // Don't overwrite overrides already loaded from CSV
+  if(!rowOverrides[idx])rowOverrides[idx]={vol340b:0,volNon:0,awpPack:'',awpDisc:'',wacDisc:'',factor340b:'',revOverride:'',revManual:false,wacOverride:'',price340bOverride:'',awpFactor:1.20};
+  renderBatchList();renderLibrary();renderBatchStrip();renderBatchCalc();
+  updateContextCards();
+  scheduleRecalc();
+}
+
+function addAllDrugs(){
+  if(!library.length){notify('No drugs in the Drug Library to add');return;}
+  let added=0;
+  library.forEach((d,i)=>{
+    if(!batch.includes(i)){
+      batch.push(i);
+      if(!rowOverrides[i])rowOverrides[i]={vol340b:0,volNon:0,awpPack:'',awpDisc:'',wacDisc:'',factor340b:'',revOverride:'',revManual:false,wacOverride:'',price340bOverride:'',awpFactor:1.20};
+      added++;
+    }
+  });
+  renderBatchList();renderLibrary();renderBatchStrip();renderBatchCalc();updateContextCards();
+  scheduleRecalc();
+  notify(added ? `Added ${added} drug${added!==1?'s':''} to the Drug Library modeling list` : 'All drugs are already added');
+}
+
+function removeFromBatch(idx){
+  batch=batch.filter(i=>i!==idx);
+  renderBatchList();renderLibrary();renderBatchStrip();renderBatchCalc();
+  updateContextCards();
+  scheduleRecalc();
+}
+
+function renderBatchList(){
+  const q=($('batchSearch').value||'').toLowerCase();
+  const inBatch=batch.filter(i=>{
+    const d=library[i];
+    return !q||d.drug_name.toLowerCase().includes(q)||(d.therapeutic_class||'').toLowerCase().includes(q);
+  });
+  $('batchCountChip').textContent=batch.length+' selected';
+  if(!batch.length){
+    $('batchList').innerHTML='<div class="wv-text-muted-sm">No drugs selected yet.</div>';
+    $('sb340b').textContent='0';$('sbNon').textContent='0';$('sbTotal').textContent='0';
+    return;
+  }
+  $('batchList').innerHTML=inBatch.map(i=>{
+    const d=library[i];const ov=rowOverrides[i]||{};
+    const total=(norm(ov.vol340b)+norm(ov.volNon));
+    return`<div class="wv-row">
+      <div>
+        <div class="wv-row__title">${esc(d.drug_name)}</div>
+        <div class="wv-row__meta">
+          <span class="wv-text-mono">${esc(d.ndc)}</span>
+          ${d.therapeutic_class?`<span>${esc(d.therapeutic_class)}</span>`:''}
+          <span>${fmtN(total)} packs</span>
+        </div>
+      </div>
+      <button class="wv-btn wv-btn--danger" onclick="removeFromBatch(${i})">Remove</button>
+    </div>`;
+  }).join('');
+  // Summary boxes
+  let t340=0,tNon=0;
+  batch.forEach(i=>{const ov=rowOverrides[i]||{};t340+=norm(ov.vol340b);tNon+=norm(ov.volNon);});
+  $('sb340b').textContent=fmtN(t340);$('sbNon').textContent=fmtN(tNon);$('sbTotal').textContent=fmtN(t340+tNon);
+}
+
+function renderBatchStrip(){
+  const n=batch.length;
+  $('stripTitle').textContent=n+' drug'+(n!==1?'s':'')+' selected';
+  let t340=0,tNon=0;
+  batch.forEach(i=>{const ov=rowOverrides[i]||{};t340+=norm(ov.vol340b);tNon+=norm(ov.volNon);});
+  const tot=t340+tNon;
+  $('stripMeta').textContent=n?`${fmtN(tot)} total packs · ${fmtN(t340)} 340B · ${fmtN(tNon)} non-340B`:'Add drugs to begin modeling';
+  $('stripChips').innerHTML=batch.slice(0,5).map(i=>`<span class="wv-chip">${esc(library[i].drug_name)}</span>`).join('')+(n>5?`<span class="wv-chip">+${n-5} more</span>`:'');
+  $('viewResultsBtn').classList.toggle('wv-hidden',!results.length);
+}
+
+// ================================================================
+// FILE UPLOAD
+// ================================================================
+function handleDragOver(e){e.preventDefault();$('dropzone').classList.add('is-dragover');}
+function handleDragLeave(){$('dropzone').classList.remove('is-dragover');}
+function handleDrop(e){e.preventDefault();$('dropzone').classList.remove('is-dragover');const f=e.dataTransfer.files[0];if(f)parseCSV(f);}
+function handleFile(e){const f=e.target.files[0];if(f)parseCSV(f);e.target.value='';}
+
+function parseCSV(file){
+  const name=(file.name||'').toLowerCase();
+  const isExcel=name.endsWith('.xlsx')||name.endsWith('.xls');
+  if(isExcel){
+    if(typeof XLSX==='undefined'){showUploadMsg('Spreadsheet support did not load — please upload a CSV instead.','error');return;}
+    const reader=new FileReader();
+    reader.onload=e=>{
+      try{
+        const wb=XLSX.read(e.target.result,{type:'array'});
+        const ws=wb.Sheets[wb.SheetNames[0]];
+        const data=XLSX.utils.sheet_to_json(ws,{defval:''});
+        finishUpload(data,file);
+      }catch(err){showUploadMsg('Could not parse spreadsheet: '+err.message,'error');}
+    };
+    reader.onerror=()=>showUploadMsg('Could not read file.','error');
+    reader.readAsArrayBuffer(file);
+    return;
+  }
+  Papa.parse(file,{header:true,skipEmptyLines:true,comments:'#',complete(res){
+    finishUpload(res.data,file);
+  },error(e){showUploadMsg('Could not parse file: '+e.message,'error');}});
+}
+
+function finishUpload(data,file){
+  if(!data||!data.length){showUploadMsg('No data found in file.','error');return;}
+  addToLibrary(data, true);
+  const msg=`Loaded ${data.length} row${data.length!==1?'s':''} from ${file.name} into the Drug Library. No drugs have been added to the modeling list yet. Use Add beside a drug or click Add All Drugs.`;
+  showUploadMsg(msg,'success');
+  notify(`Loaded ${data.length} drug${data.length!==1?'s':''} into Drug Library`);
+  renderBatchList();renderBatchCalc();updateContextCards();
+}
+
+function showUploadMsg(msg,type){
+  $('uploadMsg').innerHTML=`<div class="wv-chip ${type==='error'?'wv-chip--error':'wv-chip--success'}">${msg}</div>`;
+}
+
+function downloadTemplate(){
+  // These are the only columns the importer reads. Order is preserved on export.
+  const cols=[
+    'Drug Name','Generic Name','NDC','Therapeutic Class',
+    'Non-340B Volume (packs)','340B Volume (packs)','WAC Per Pack','AWP Per Pack',
+    'Revenue Per Pack Override','Non-340B Pack Cost Override','340B Pack Cost Override'
+  ];
+  const sample={
+    'Drug Name':'Sample Brand Drug',
+    'Generic Name':'sample generic name',
+    'NDC':'12345-6789-01',
+    'Therapeutic Class':'Sample Class',
+    'Non-340B Volume (packs)':50,
+    '340B Volume (packs)':75,
+    'WAC Per Pack':1000,
+    'AWP Per Pack':1200,
+    'Revenue Per Pack Override':1008,
+    'Non-340B Pack Cost Override':970,
+    '340B Pack Cost Override':500
+  };
+
+  // Preferred: a real .xlsx with auto-fitted column widths so every value is visible.
+  if(typeof XLSX!=='undefined'){
+    const ws=XLSX.utils.json_to_sheet([sample],{header:cols});
+    // Auto-fit each column to the longest of its header or its cell value.
+    ws['!cols']=cols.map(c=>{
+      const cellVal=sample[c]==null?'':String(sample[c]);
+      return {wch: Math.max(c.length, cellVal.length) + 2};
+    });
+    const wb=XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, 'Drug Template');
+    XLSX.writeFile(wb, 'pharmacy_drug_template.xlsx');
+    notify('Template downloaded');
+    return;
+  }
+
+  // Fallback: CSV if the spreadsheet library is unavailable (no column widths).
+  const esc=v=>`"${String(v==null?'':v).replace(/"/g,'""')}"`;
+  const rows=[cols.join(','), cols.map(c=>esc(sample[c])).join(',')];
+  download('pharmacy_drug_template.csv', rows.join('\n'), 'text/csv');
+  notify('Template downloaded (CSV)');
+}
+
+function download(filename, content, type='text/csv'){
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([content],{type}));
+  a.download=filename;a.click();
+}
+
+// ================================================================
+// MANUAL ADD
+// ================================================================
+function addManual(){
+  const name=($('m_drug').value||'').trim();
+  const wac=parseFloat(inputVal($('m_wac')));
+  if(!name){notify('Drug name is required');return;}
+  if(isNaN(wac)||wac<=0){notify('Valid WAC price is required');return;}
+  addToLibrary([{
+    drug_name:name,generic_name:$('m_generic').value||'',
+    ndc:$('m_ndc').value||'',wac,
+    therapeutic_class:$('m_class').value||''
+  }]);
+  notify(name+' added to library');
+  clearManualForm();
+}
+function clearManualForm(){
+  ['m_drug','m_generic','m_ndc','m_class'].forEach(id=>$(id).value='');
+  setFormattedInput($('m_wac'),'');
+}
+
+// ================================================================
+// GLOBAL ASSUMPTIONS
+// ================================================================
+function getGlobals(){
+  return{
+    awpDisc:norm(inputVal($('g_awp')),''),
+    wacDisc:norm(inputVal($('g_wac_disc')),''),
+    factor340b:norm(inputVal($('g_340b')),''),
+    vol340bPct:norm(inputVal($('g_vol340b_pct')),''),
+  };
+}
+function syncGlobals(){
+  refreshCalculatedRevenueFields();
+  renderBatchCalc();
+  updateContextCards();
+  scheduleRecalc();
+}
+
+const AWP_FACTOR = 1.20; // AWP per pack defaults to WAC × 1.2 unless the drug's AWP is overridden
+
+function rowAwpPackValue(idx, ov){
+  const d=library[idx];
+  if(!d)return 0;
+  const wac=norm(ov.wac||d.wac,0);
+  // AWP per pack = the drug's manually entered AWP if present, otherwise WAC × 1.2.
+  return norm(ov.awpPack||0)>0 ? norm(ov.awpPack,0) : wac * AWP_FACTOR;
+}
+
+function effectiveAwpPct(ov){
+  // Row-level AWP +/- % if set, otherwise the global Step 2A AWP +/- %.
+  return String(ov.awpDisc ?? '').trim() !== '' ? norm(ov.awpDisc,0) : norm(getGlobals().awpDisc,0);
+}
+
+function calculatedRevenueForRow(idx, ov){
+  const awp=rowAwpPackValue(idx, ov);
+  if(!awp || awp<=0)return '';
+  return round2(awp * (1 + effectiveAwpPct(ov)/100));
+}
+
+function refreshCalculatedRevenueFields(){
+  // Revenue for a non-manual row is ALWAYS derived (from AWP Per Pack and the
+  // row-level AWP +/- %). We deliberately do NOT store an auto-calculated number in ov.revOverride, because a stored value
+  // would go stale the moment AWP Per Pack or the AWP +/- % changes and would
+  // then win over the freshly-computed value in computeRow/results. Clearing it
+  // here keeps the displayed Revenue, the Step 2B cell, and the final results
+  // perfectly in sync. Manual (user-typed) revenue is preserved untouched.
+  batch.forEach(idx=>{
+    const ov=rowOverrides[idx] || {};
+    if(!ov.revManual) ov.revOverride='';
+    rowOverrides[idx]=ov;
+  });
+}
+
+function applyToAll(){
+  const g=getGlobals();
+  const hasVolPct = isSet(g.vol340bPct);
+  const vp = hasVolPct ? Math.max(0, Math.min(100, norm(g.vol340bPct,0))) : null;
+
+  batch.forEach(i=>{
+    const ov=rowOverrides[i]||{vol340b:0,volNon:0,awpPack:'',awpDisc:'',wacDisc:'',factor340b:'',revOverride:'',revManual:false,wacOverride:'',price340bOverride:'',awpFactor:1.20};
+    const d=library[i];
+    const wac=norm(ov.wac||d.wac,0);
+
+    // Apply global cost assumptions to the row.
+    if(isSet(g.wacDisc)) ov.wacDisc=norm(g.wacDisc,0);
+    if(isSet(g.factor340b)) ov.factor340b=norm(g.factor340b,0);
+
+    // Build Revenue: when a global AWP +/- % is entered and applied, it is a
+    // deliberate global override and is pushed onto EVERY drug — including drugs
+    // that came in with a Revenue Per Pack value — so all revenue recalculates
+    // from AWP Per Pack × (1 + % / 100). Clearing revManual/revOverride lets the
+    // derived value take over. If the global AWP +/- % field is left blank, every
+    // drug's revenue is left exactly as-is (per-drug values are preserved).
+    if(isSet(g.awpDisc)){
+      ov.awpDisc = norm(g.awpDisc,0);
+      ov.revOverride = '';
+      ov.revManual = false;
+    }
+
+    // Keep derived non-340B cost synced with WAC +/- % when applying Step 2A.
+    if(wac>0 && String(ov.wacDisc ?? '').trim()!==''){
+      ov.wacOverride=round2(wac*(1+norm(ov.wacDisc,0)/100));
+    }
+
+    // Keep derived 340B pack price synced with 340B % of WAC when applying Step 2A.
+    if(wac>0 && String(ov.factor340b ?? '').trim()!==''){
+      ov.price340bOverride=round2(wac*(norm(ov.factor340b,0)/100));
+    }
+
+    // Build Volume Mix: rebalance this drug's 340B / non-340B packs from the
+    // global 340B % of Volume, holding the drug's TOTAL volume constant.
+    if(hasVolPct){
+      const total = Math.round(norm(ov.volNon,0) + norm(ov.vol340b,0));
+      const v340 = Math.round(total * vp/100);
+      ov.vol340b = v340;
+      ov.volNon  = total - v340;
+    }
+
+    rowOverrides[i]=ov;
+  });
+
+  renderBatchCalc();
+  renderBatchStrip();
+  renderBatchList();
+  updateContextCards();
+  scheduleRecalc();
+  notify('Assumptions applied to all '+batch.length+' drugs');
+}
+
+function updateContextCards(){
+  $('ctx_drugs').textContent=batch.length;
+  let t340=0,tNon=0;
+  batch.forEach(i=>{const ov=rowOverrides[i]||{};t340+=norm(ov.vol340b);tNon+=norm(ov.volNon);});
+  $('ctx_340b').textContent=fmtN(t340)||'—';
+  $('ctx_non').textContent=fmtN(tNon)||'—';
+}
+
+// ================================================================
+// BATCH CALCULATOR
+// ================================================================
+function round2(n){
+  const x=parseFloat(n);
+  if(isNaN(x))return '';
+  return Math.round((x + Number.EPSILON) * 100) / 100;
+}
+// "Is this value explicitly set?" — treats 0 and negative numbers as SET,
+// and only blank/undefined/null/non-numeric as unset. Using this instead of
+// the truthy `||` operator is critical: a legitimate 0% adjustment (or a $0
+// 340B price) must not silently fall back to the global assumption.
+function isSet(v){return v!==null && v!==undefined && String(v).trim()!=='' && !isNaN(parseFloat(v));}
+// Choose the row-level value when it is set, otherwise the global value, else 0.
+function pickPct(ovVal, gVal){return isSet(ovVal)?norm(ovVal,0):(isSet(gVal)?norm(gVal,0):0);}
+
+function setRowFormattedInput(idx, field, val){
+  const el=document.querySelector(`#batchCalcBody tr[data-idx="${idx}"] input[data-field="${field}"]`);
+  if(!el)return;
+  // Never overwrite the field the user is currently typing in. Doing so would
+  // wipe an in-progress entry such as a lone "-" while typing a negative value,
+  // which previously made it impossible to enter a negative % in a row cell.
+  // The blur handler re-formats this field when the user leaves it.
+  if(document.activeElement===el)return;
+  setFormattedInput(el,val);
+}
+
+function updateLinkedFields(idx, changedField, val){
+  const ov=rowOverrides[idx]||{};
+  const d=library[idx];
+  const wac=norm(ov.wac||d.wac,0);
+  const awp=rowAwpPackValue(idx, ov);
+
+  if(changedField==='awpDisc'){
+    if(String(val).trim()==='' || !awp){
+      ov.awpDisc='';
+      ov.revManual=false;
+      const revenue=calculatedRevenueForRow(idx, ov);
+      if(revenue!==''){
+        ov.revOverride=revenue;
+        setRowFormattedInput(idx,'revOverride',revenue);
+      }
+      rowOverrides[idx]=ov;
+      return;
+    }
+    const disc=round2(val);
+    const revenue=round2(awp*(1+disc/100));
+    ov.awpDisc=disc;
+    ov.revOverride=revenue;
+    ov.revManual=false;
+    setRowFormattedInput(idx,'awpDisc',disc);
+    setRowFormattedInput(idx,'revOverride',revenue);
+  }
+
+  if(changedField==='revOverride'){
+    if(String(val).trim()===''){
+      ov.revOverride='';
+      ov.revManual=false;
+      const revenue=calculatedRevenueForRow(idx, ov);
+      if(revenue!==''){
+        ov.revOverride=revenue;
+        setRowFormattedInput(idx,'revOverride',revenue);
+      }
+      rowOverrides[idx]=ov;
+      return;
+    }
+    if(!awp)return;
+    const revenue=round2(val);
+    const disc=round2(((revenue/awp)-1)*100);
+    ov.revOverride=revenue;
+    ov.revManual=true;
+    ov.awpDisc=disc;
+    setRowFormattedInput(idx,'revOverride',revenue);
+    setRowFormattedInput(idx,'awpDisc',disc);
+  }
+
+  if(changedField==='awpPack'){
+    if(String(val).trim()==='')return;
+    const newAwp=round2(val);
+    ov.awpPack=newAwp;
+    setRowFormattedInput(idx,'awpPack',newAwp);
+
+    if(ov.revManual && String(ov.revOverride).trim()!=='') {
+      const disc=round2(((round2(ov.revOverride)/newAwp)-1)*100);
+      ov.awpDisc=disc;
+      setRowFormattedInput(idx,'awpDisc',disc);
+    } else {
+      const activeDisc=effectiveAwpPct(ov);
+      const revenue=round2(newAwp*(1+activeDisc/100));
+      ov.revOverride=revenue;
+      ov.revManual=false;
+      setRowFormattedInput(idx,'revOverride',revenue);
+    }
+  }
+
+  if(!wac||wac<=0){
+    rowOverrides[idx]=ov;
+    return;
+  }
+
+  if(changedField==='wacDisc'){
+    if(String(val).trim()==='')return;
+    const disc=round2(val);
+    const override=round2(wac*(1+disc/100));
+    ov.wacDisc=disc;
+    ov.wacOverride=override;
+    setRowFormattedInput(idx,'wacDisc',disc);
+    setRowFormattedInput(idx,'wacOverride',override);
+  }
+
+  if(changedField==='wacOverride'){
+    if(String(val).trim()==='')return;
+    const override=round2(val);
+    const disc=round2(((override/wac)-1)*100);
+    ov.wacOverride=override;
+    ov.wacDisc=disc;
+    setRowFormattedInput(idx,'wacOverride',override);
+    setRowFormattedInput(idx,'wacDisc',disc);
+  }
+
+  if(changedField==='factor340b'){
+    if(String(val).trim()==='')return;
+    const factor=round2(val);
+    const override=round2(wac*(factor/100));
+    ov.factor340b=factor;
+    ov.price340bOverride=override;
+    setRowFormattedInput(idx,'factor340b',factor);
+    setRowFormattedInput(idx,'price340bOverride',override);
+  }
+
+  if(changedField==='price340bOverride'){
+    if(String(val).trim()==='')return;
+    const override=round2(val);
+    const factor=round2((override/wac)*100);
+    ov.price340bOverride=override;
+    ov.factor340b=factor;
+    setRowFormattedInput(idx,'price340bOverride',override);
+    setRowFormattedInput(idx,'factor340b',factor);
+  }
+
+  if(changedField==='wac'){
+    if(String(ov.wacDisc).trim()!==''){
+      const non340bCost=round2(wac*(1+round2(ov.wacDisc)/100));
+      ov.wacOverride=non340bCost;
+      setRowFormattedInput(idx,'wacOverride',non340bCost);
+    } else if(String(ov.wacOverride).trim()!=='') {
+      const disc=round2(((round2(ov.wacOverride)/wac)-1)*100);
+      ov.wacDisc=disc;
+      setRowFormattedInput(idx,'wacDisc',disc);
+    }
+    if(String(ov.factor340b).trim()!==''){
+      const override=round2(wac*(round2(ov.factor340b)/100));
+      ov.price340bOverride=override;
+      setRowFormattedInput(idx,'price340bOverride',override);
+    } else if(String(ov.price340bOverride).trim()!=='') {
+      const factor=round2((round2(ov.price340bOverride)/wac)*100);
+      ov.factor340b=factor;
+      setRowFormattedInput(idx,'factor340b',factor);
+    }
+
+    const currentAwp=rowAwpPackValue(idx, ov);
+    if(!ov.revManual && currentAwp){
+      const revenue=round2(currentAwp*(1+effectiveAwpPct(ov)/100));
+      ov.revOverride=revenue;
+      setRowFormattedInput(idx,'revOverride',revenue);
+    }
+  }
+
+  rowOverrides[idx]=ov;
+}
+
+function renderBatchCalc(){
+  const card=$('batchCalcCard');
+  if(!batch.length){card.classList.add('wv-hidden');return;}
+  card.classList.remove('wv-hidden');
+  $('batchCalcCount').textContent=batch.length+' drug'+(batch.length!==1?'s':'');
+
+  $('batchCalcBody').innerHTML=batch.map(i=>{
+    const d=library[i];const ov=rowOverrides[i]||{};
+    const wac=norm(ov.wac||d.wac,0);
+    const v = (x)=>x===''||x==null||isNaN(x)?'':x;
+    const awpForDisplay = norm(ov.awpPack||0)>0 ? norm(ov.awpPack,0) : round2(wac*AWP_FACTOR);
+    const revForDisplay = (ov.revManual && v(ov.revOverride) !== '')
+      ? ov.revOverride
+      : (awpForDisplay ? round2(awpForDisplay*(1+effectiveAwpPct(ov)/100)) : '');
+
+    // Each linked pair shows both sides. When only the dollar value is known
+    // (e.g. an uploaded Revenue / cost override) we derive and display the
+    // implied percentage, and when only the percentage is known we derive and
+    // display the implied dollar value. The stored override (ov.*) always wins
+    // so manual entries are never masked. These are display values only — the
+    // financial model derives the same numbers, so nothing here changes a result.
+    const gAwp = getGlobals().awpDisc, gWac = getGlobals().wacDisc, g340 = getGlobals().factor340b;
+
+    // Revenue  <->  AWP +/- %
+    let awpDiscForDisplay;
+    if(isSet(ov.awpDisc)) awpDiscForDisplay = ov.awpDisc;
+    else if(awpForDisplay>0 && revForDisplay!=='' && ov.revManual)
+      awpDiscForDisplay = round2(((norm(revForDisplay,0)/awpForDisplay)-1)*100);
+    else if(isSet(gAwp)) awpDiscForDisplay = norm(gAwp,0);
+    else awpDiscForDisplay = '';
+
+    // Non-340B Cost Override  <->  WAC +/- %
+    let wacOverrideForDisplay;
+    if(isSet(ov.wacOverride)) wacOverrideForDisplay = ov.wacOverride;
+    else if(wac>0 && isSet(ov.wacDisc)) wacOverrideForDisplay = round2(wac*(1+norm(ov.wacDisc,0)/100));
+    else if(wac>0 && isSet(gWac)) wacOverrideForDisplay = round2(wac*(1+norm(gWac,0)/100));
+    else wacOverrideForDisplay = '';
+
+    let wacDiscForDisplay;
+    if(isSet(ov.wacDisc)) wacDiscForDisplay = ov.wacDisc;
+    else if(wac>0 && isSet(ov.wacOverride)) wacDiscForDisplay = round2(((norm(ov.wacOverride,0)/wac)-1)*100);
+    else if(isSet(gWac)) wacDiscForDisplay = norm(gWac,0);
+    else wacDiscForDisplay = '';
+
+    // 340B Pack Cost Override  <->  340B as % of WAC
+    let price340bForDisplay;
+    if(isSet(ov.price340bOverride)) price340bForDisplay = ov.price340bOverride;
+    else if(wac>0 && isSet(ov.factor340b)) price340bForDisplay = round2(wac*(norm(ov.factor340b,0)/100));
+    else if(wac>0 && isSet(g340)) price340bForDisplay = round2(wac*(norm(g340,0)/100));
+    else price340bForDisplay = '';
+
+    let factor340bForDisplay;
+    if(isSet(ov.factor340b)) factor340bForDisplay = ov.factor340b;
+    else if(wac>0 && isSet(ov.price340bOverride)) factor340bForDisplay = round2((norm(ov.price340bOverride,0)/wac)*100);
+    else if(isSet(g340)) factor340bForDisplay = norm(g340,0);
+    else factor340bForDisplay = '';
+    return`<tr data-idx="${i}">
+      <td class="wv-table__drug-cell"><strong>${esc(d.drug_name)}</strong></td>
+      <td class="wv-text-mono">${esc(d.ndc)}</td>
+      <td>${esc(d.therapeutic_class)}</td>
+      <td><input class="wv-input" type="text" inputmode="numeric" data-fmt="integer" data-field="volNon" data-raw="${v(ov.volNon)||0}" onchange="bcChange(${i},'volNon',inputVal(this))" oninput="bcChange(${i},'volNon',inputVal(this))"></td>
+      <td><input class="wv-input" type="text" inputmode="numeric" data-fmt="integer" data-field="vol340b" data-raw="${v(ov.vol340b)||0}" onchange="bcChange(${i},'vol340b',inputVal(this))" oninput="bcChange(${i},'vol340b',inputVal(this))"></td>
+      <td><input class="wv-input" type="text" inputmode="decimal" data-fmt="currency" data-field="awpPack" data-raw="${v(ov.awpPack)||awpForDisplay}" onchange="bcChange(${i},'awpPack',inputVal(this))" oninput="bcChange(${i},'awpPack',inputVal(this))"></td>
+      <td><input class="wv-input" type="text" inputmode="decimal" data-fmt="percent" data-field="awpDisc" data-raw="${v(awpDiscForDisplay)}" placeholder="-16.00%" onchange="bcChange(${i},'awpDisc',inputVal(this))" oninput="bcChange(${i},'awpDisc',inputVal(this))"></td>
+      <td><input class="wv-input" type="text" inputmode="decimal" data-fmt="currency" data-field="revOverride" data-raw="${revForDisplay}" placeholder="Calculated" onchange="bcChange(${i},'revOverride',inputVal(this))" oninput="bcChange(${i},'revOverride',inputVal(this))"></td>
+      <td><input class="wv-input" type="text" inputmode="decimal" data-fmt="currency" data-field="wac" data-raw="${wac}" onchange="bcChange(${i},'wac',inputVal(this))" oninput="bcChange(${i},'wac',inputVal(this))"></td>
+      <td><input class="wv-input" type="text" inputmode="decimal" data-fmt="percent" data-field="wacDisc" data-raw="${v(wacDiscForDisplay)}" placeholder="-3.00%" onchange="bcChange(${i},'wacDisc',inputVal(this))" oninput="bcChange(${i},'wacDisc',inputVal(this))"></td>
+      <td><input class="wv-input" type="text" inputmode="decimal" data-fmt="currency" data-field="wacOverride" data-raw="${v(wacOverrideForDisplay)}" placeholder="Optional" onchange="bcChange(${i},'wacOverride',inputVal(this))" oninput="bcChange(${i},'wacOverride',inputVal(this))"></td>
+      <td><input class="wv-input" type="text" inputmode="decimal" data-fmt="percent" data-field="factor340b" data-raw="${v(factor340bForDisplay)}" placeholder="50.00%" onchange="bcChange(${i},'factor340b',inputVal(this))" oninput="bcChange(${i},'factor340b',inputVal(this))"></td>
+      <td><input class="wv-input" type="text" inputmode="decimal" data-fmt="currency" data-field="price340bOverride" data-raw="${v(price340bForDisplay)}" placeholder="Optional" onchange="bcChange(${i},'price340bOverride',inputVal(this))" oninput="bcChange(${i},'price340bOverride',inputVal(this))"></td>
+      <td><button class="wv-btn wv-btn--danger" onclick="removeFromBatch(${i})">Remove</button></td>
+    </tr>`;
+  }).join('');
+
+  initAllFormattedInputs($('batchCalcBody'));
+}
+
+function bcChange(idx, field, val){
+  if(!rowOverrides[idx])rowOverrides[idx]={vol340b:0,volNon:0,awpPack:'',awpDisc:'',wacDisc:'',factor340b:'',revOverride:'',revManual:false,wacOverride:'',price340bOverride:'',awpFactor:1.20};
+  const ov=rowOverrides[idx];
+
+  // While typing a negative or decimal value the field briefly holds a partial,
+  // non-numeric token such as "-", ".", or "-.". Leave it completely alone (no
+  // store, no recalc, no reformat) so the user can keep typing. An empty string
+  // is NOT partial — that is a deliberate clear and is handled below.
+  const s=String(val).trim();
+  if(s!=='' && isNaN(parseFloat(s)))return;
+
+  if(s===''){
+    ov[field]='';
+    if(field==='revOverride')ov.revManual=false;
+  }else if(['wac','wacDisc','factor340b','wacOverride','price340bOverride','awpDisc','awpFactor','revOverride','awpPack'].includes(field)){
+    ov[field]=round2(val);
+    if(field==='revOverride')ov.revManual=true;
+    if(field==='awpDisc'||field==='awpPack')ov.revManual=false;
+  }else{
+    ov[field]=val;
+  }
+  rowOverrides[idx]=ov;
+
+  if(['wac','wacDisc','wacOverride','factor340b','price340bOverride','awpPack','awpDisc','revOverride'].includes(field)){
+    updateLinkedFields(idx, field, val);
+  }
+
+  if(field==='vol340b'||field==='volNon'){
+    renderBatchStrip();
+    renderBatchList();
+  }
+
+  scheduleRecalc();
+}
+
+// ================================================================
+// INLINE FORMAT CELLS
+// (Previously hid the input behind a formatted overlay. The overlay
+//  approach was brittle — race conditions between focus/blur/change
+//  and re-renders could leave inputs invisible (white text on white).
+//  Now the inputs are always visible; this function is a no-op kept
+//  for backwards compatibility with the callsites that invoke it.)
+// ================================================================
+function initFmtCells(){
+  // No-op. Inputs render their values directly via CSS now.
+}
+
+// ================================================================
+// CALCULATE
+// ================================================================
+function computeRow(d, ov, globals){
+  const wac=norm(ov.wac||d.wac,0);
+  const awpDisc=pickPct(ov.awpDisc, globals.awpDisc);
+  const wacDisc=pickPct(ov.wacDisc, globals.wacDisc);
+  const factor340b=pickPct(ov.factor340b, globals.factor340b);
+  const vol340b=norm(ov.vol340b,0);
+  const volNon=norm(ov.volNon,0);
+
+  // AWP per pack = the drug's manual AWP if entered, otherwise WAC × 1.2.
+  const awp=norm(ov.awpPack||0)>0?norm(ov.awpPack,0):wac*AWP_FACTOR;
+
+  // Revenue per pack:
+  //  1. A manually overridden row Revenue always wins.
+  //  2. Otherwise Revenue is derived: AWP Per Pack × (1 + row AWP +/- % / 100).
+  // (Non-manual rows never store ov.revOverride, so Revenue stays consistent
+  //  with the displayed value. There is no global revenue factor any more.)
+  let revPerPack;
+  if(ov.revManual && isSet(ov.revOverride)){
+    revPerPack=norm(ov.revOverride,0);
+  }else{
+    revPerPack=awp*(1+awpDisc/100);
+  }
+
+  // Non-340B cost: an explicit per-row override wins (including a deliberate 0);
+  // otherwise derive from WAC +/- %.
+  const costNonPerPack=isSet(ov.wacOverride)?norm(ov.wacOverride,0):wac*(1+wacDisc/100);
+  // 340B cost: an explicit per-row override wins (including a deliberate $0 for a
+  // free/replacement drug); otherwise derive from 340B % of WAC.
+  const cost340bPerPack=isSet(ov.price340bOverride)?norm(ov.price340bOverride,0):wac*(factor340b/100);
+
+  const rev340b=revPerPack*vol340b;
+  const revNon=revPerPack*volNon;
+  const cost340b=cost340bPerPack*vol340b;
+  const costNon=costNonPerPack*volNon;
+  const gm340b=rev340b-cost340b;
+  const gmNon=revNon-costNon;
+  const totalRev=rev340b+revNon;
+  const totalCost=cost340b+costNon;
+  const totalGm=totalRev-totalCost;
+  const gmPct=totalRev>0?(totalGm/totalRev*100):0;
+
+  return{wac,awp,revPerPack,cost340bPerPack,costNonPerPack,vol340b,volNon,
+    rev340b,revNon,cost340b,costNon,gm340b,gmNon,
+    totalRev,totalCost,totalGm,gmPct,
+    awpDisc,wacDisc,factor340b};
+}
+
+function recalcResults(){
+  // Recompute results from the current selection + assumptions. Called automatically
+  // whenever assumptions or the modeling list change, so the Results page is always
+  // current without needing a manual "calculate" click.
+  if(!batch.length){
+    results=[];
+    renderResults();
+    $('viewResultsBtn').classList.add('wv-hidden');
+    return;
+  }
+  const globals=getGlobals();
+  results=batch.map(i=>{
+    const d=library[i];const ov=rowOverrides[i]||{};
+    const c=computeRow(d,ov,globals);
+    return{...d,...c,libIdx:i};
+  });
+  renderResults();
+  $('viewResultsBtn').classList.remove('wv-hidden');
+}
+
+let _recalcTimer=null;
+function scheduleRecalc(){
+  // Debounce so rapid edits (typing in a cell) coalesce into one recompute.
+  if(_recalcTimer)clearTimeout(_recalcTimer);
+  _recalcTimer=setTimeout(recalcResults, 120);
+}
+
+function goToResults(){
+  if(!batch.length){notify('Add drugs to the drug library first');return;}
+  recalcResults();           // ensure fully current before showing
+  showTab('results',true);
+  $('viewResultsBtn').classList.remove('wv-hidden');
+}
+
+// ================================================================
+// RESULTS RENDERING
+// ================================================================
+function renderResults(){
+  if(!results.length){
+    $('insightGrid').classList.add('wv-hidden');
+    $('resultsCard').classList.add('wv-hidden');
+    $('resultsEmpty').classList.remove('wv-hidden');
+    return;
+  }
+  $('resultsEmpty').classList.add('wv-hidden');
+
+  // Totals
+  const tot340b=results.reduce((s,r)=>s+r.vol340b,0);
+  const totNon=results.reduce((s,r)=>s+r.volNon,0);
+  const totVol=tot340b+totNon;
+  const totRev=results.reduce((s,r)=>s+r.totalRev,0);
+  const totCost=results.reduce((s,r)=>s+r.totalCost,0);
+  const totGm=results.reduce((s,r)=>s+r.totalGm,0);
+  const totGmPct=totRev>0?(totGm/totRev*100):0;
+  const tot340bRev=results.reduce((s,r)=>s+r.rev340b,0);
+  const totNonRev=results.reduce((s,r)=>s+r.revNon,0);
+  const tot340bGm=results.reduce((s,r)=>s+r.gm340b,0);
+  const totNonGm=results.reduce((s,r)=>s+r.gmNon,0);
+  const pct340b=totVol>0?(tot340b/totVol*100):0;
+
+  // Overview KPIs
+  $('r_drugs').textContent=results.length;
+  $('k_340b').textContent=fmtN(tot340b);$('k_340b_pct').textContent=fmtPct(pct340b)+' of total';
+  $('k_non').textContent=fmtN(totNon);$('k_non_pct').textContent=fmtPct(100-pct340b)+' of total';
+  $('k_total').textContent=fmtN(totVol);
+  $('k_share').textContent=fmtPct(pct340b);
+  $('k_margin').textContent=fmtPct(totGmPct);
+  $('k_gm_total').textContent=fmt$0(totGm)+' gross margin';
+
+  // Insight grid
+  $('insightGrid').classList.remove('wv-hidden');
+  const byGm=[...results].sort((a,b)=>b.totalGm-a.totalGm);
+  const topList=byGm.slice(0,5);
+  const bottomList=byGm.slice(-5).reverse(); // lowest margin first
+  $('topN').textContent='Top '+topList.length;
+  $('bottomN').textContent='Bottom '+bottomList.length;
+  const scale=Math.max(1,...byGm.map(r=>Math.abs(r.totalGm)));
+  const barRow=(r)=>{
+    const pct=Math.max(2,Math.abs(r.totalGm)/scale*100);
+    const neg=r.totalGm<0;
+    return`<div class="wv-bar-row">
+      <span class="wv-nowrap" style="overflow:hidden;text-overflow:ellipsis;">${esc(r.drug_name)}</span>
+      <div class="wv-bar-track"><div class="wv-bar-fill" style="width:${pct.toFixed(1)}%;${neg?'background:var(--wv-status-bad);':''}"></div></div>
+      <strong class="wv-nowrap ${neg?'wv-text-bad':''}">${fmt$Compact(r.totalGm)}</strong>
+    </div>`;
+  };
+  $('topBars').innerHTML=topList.map(barRow).join('');
+  $('bottomBars').innerHTML=bottomList.map(barRow).join('');
+
+  // Risk alerts
+  const riskThreshold=Math.max(0,norm(inputVal($('riskThreshold')),10));
+  const atRisk=results.filter(r=>r.gmPct<riskThreshold&&r.gmPct>=0);
+  const negative=results.filter(r=>r.gmPct<0);
+
+  function riskDetail(list){
+    if(!list.length)return '<div class="wv-text-muted-sm wv-mt-2">No drugs in this category.</div>';
+    const sorted=[...list].sort((a,b)=>a.gmPct-b.gmPct);
+    return `<ul class="wv-text-muted-sm wv-mt-2" style="padding-left:16px;">${sorted.map(r=>`<li><strong>${esc(r.drug_name)}</strong> — ${fmtPct(r.gmPct)} margin, ${fmt$0(r.totalGm)} margin dollars</li>`).join('')}</ul>`;
+  }
+
+  $('riskAlerts').innerHTML=[
+    {n:atRisk.length,msg:'drug'+(atRisk.length!==1?'s':'')+' below '+fmtPct(riskThreshold)+' margin',note:'Review acquisition economics, revenue assumptions, or cost assumptions.',cls:atRisk.length?'wv-chip--warn':'wv-chip--success',lbl:atRisk.length?'Watch':'Clear',detail:riskDetail(atRisk)},
+    {n:negative.length,msg:'drug'+(negative.length!==1?'s':'')+' with negative margin',note:'Audit required before leadership-facing output.',cls:negative.length?'wv-chip--error':'wv-chip--success',lbl:negative.length?'Attention':'Clear',detail:riskDetail(negative)},
+  ].map(a=>`<div class="wv-alert">
+    <div><strong class="wv-alert__title">${a.n} ${a.msg}</strong><div class="wv-text-muted-sm">${a.note}</div>${a.detail}</div>
+    <span class="wv-chip ${a.cls}">${a.lbl}</span>
+  </div>`).join('');
+
+  // Financial summary (whole dollars). Group: overall, non-340B, 340B.
+  const nonPct  = totNonRev>0   ? (totNonGm/totNonRev*100)   : 0;
+  const p340Pct = tot340bRev>0  ? (tot340bGm/tot340bRev*100) : 0;
+  const setGm=(id,val)=>{const el=$(id);el.textContent=val;el.style.color=(parseFloat(val.replace(/[^0-9.-]/g,''))<0)?'var(--wv-status-bad)':'var(--wv-status-good)';};
+  $('fs_rev').textContent=fmt$0(totRev);
+  $('fs_cost').textContent=fmt$0(totCost);
+  setGm('fs_gm',fmt$0(totGm)); $('fs_pct').textContent=fmtPct(totGmPct); $('fs_pct').style.color=totGmPct<0?'var(--wv-status-bad)':'var(--wv-status-good)';
+  $('fs_non_rev').textContent=fmt$0(totNonRev);
+  setGm('fs_non_gm',fmt$0(totNonGm)); $('fs_non_pct').textContent=fmtPct(nonPct); $('fs_non_pct').style.color=nonPct<0?'var(--wv-status-bad)':'var(--wv-status-good)';
+  $('fs_340b_rev').textContent=fmt$0(tot340bRev);
+  setGm('fs_340b_gm',fmt$0(tot340bGm)); $('fs_340b_pct').textContent=fmtPct(p340Pct); $('fs_340b_pct').style.color=p340Pct<0?'var(--wv-status-bad)':'var(--wv-status-good)';
+
+  // Therapeutic class report
+  const classMap={};
+  results.forEach(r=>{
+    const cls=(r.therapeutic_class||'Unclassified').trim()||'Unclassified';
+    if(!classMap[cls])classMap[cls]={className:cls,drugs:new Set(),volume:0,revenue:0,cost:0,margin:0};
+    classMap[cls].drugs.add(r.drug_name);
+    classMap[cls].volume+=r.vol340b+r.volNon;
+    classMap[cls].revenue+=r.totalRev;
+    classMap[cls].cost+=r.totalCost;
+    classMap[cls].margin+=r.totalGm;
+  });
+  const classRows=Object.values(classMap).sort((a,b)=>b.margin-a.margin);
+  $('classReportCard').classList.toggle('wv-hidden',!classRows.length);
+  $('classReportBody').innerHTML=classRows.map(c=>{
+    const mp=c.revenue>0?(c.margin/c.revenue*100):0;
+    return `<tr>
+      <td><strong>${esc(c.className)}</strong></td>
+      <td>${fmtN(c.drugs.size)}</td>
+      <td>${fmtN(c.volume)}</td>
+      <td>${fmt$0(c.revenue)}</td>
+      <td>${fmt$0(c.cost)}</td>
+      <td class="${c.margin>=0?'wv-text-good':'wv-text-bad'}">${fmt$0(c.margin)}</td>
+      <td class="${mp<0?'wv-text-bad':mp<riskThreshold?'wv-text-warn':'wv-text-good'}">${fmtPct(mp)}</td>
+    </tr>`;
+  }).join('');
+
+  // Results table
+  $('resultsCard').classList.remove('wv-hidden');
+  const totRow=`<tr class="wv-table__totals">
+    <td colspan="3"><strong>TOTAL</strong></td>
+    <td>${fmtN(tot340b)}</td><td>${fmtN(totNon)}</td>
+    <td></td><td></td><td></td>
+    <td class="wv-adv-col">${fmt$0(tot340bRev)}</td><td class="wv-adv-col">${fmt$0(totNonRev)}</td>
+    <td class="wv-adv-col ${tot340bGm>=0?'wv-text-good':'wv-text-bad'}">${fmt$0(tot340bGm)}</td>
+    <td class="wv-adv-col ${totNonGm>=0?'wv-text-good':'wv-text-bad'}">${fmt$0(totNonGm)}</td>
+    <td>${fmt$0(totRev)}</td><td>${fmt$0(totCost)}</td>
+    <td class="${totGm>=0?'wv-text-good':'wv-text-bad'}">${fmt$0(totGm)}</td>
+    <td>${fmtPct(totGmPct)}</td>
+    <td class="wv-adv-col"></td>
+  </tr>`;
+
+  $('resultsBody').innerHTML=results.map(r=>`<tr>
+    <td class="wv-table__drug"><strong>${esc(r.drug_name)}</strong></td>
+    <td class="wv-text-mono wv-nowrap">${esc(r.ndc)}</td>
+    <td>${esc(r.therapeutic_class)}</td>
+    <td>${fmtN(r.vol340b)}</td><td>${fmtN(r.volNon)}</td>
+    <td>${fmt$(r.revPerPack)}</td>
+    <td>${fmt$(r.cost340bPerPack)}</td>
+    <td>${fmt$(r.costNonPerPack)}</td>
+    <td class="wv-adv-col">${fmt$0(r.rev340b)}</td>
+    <td class="wv-adv-col">${fmt$0(r.revNon)}</td>
+    <td class="wv-adv-col ${r.gm340b>=0?'wv-text-good':'wv-text-bad'}">${fmt$0(r.gm340b)}</td>
+    <td class="wv-adv-col ${r.gmNon>=0?'wv-text-good':'wv-text-bad'}">${fmt$0(r.gmNon)}</td>
+    <td>${fmt$0(r.totalRev)}</td><td>${fmt$0(r.totalCost)}</td>
+    <td class="${r.totalGm>=0?'wv-text-good':'wv-text-bad'}">${fmt$0(r.totalGm)}</td>
+    <td class="${r.gmPct<0?'wv-text-bad':r.gmPct<riskThreshold?'wv-text-warn':'wv-text-good'}">${fmtPct(r.gmPct)}</td>
+    <td class="wv-adv-col">${fmt$(r.wac)}</td>
+  </tr>`).join('')+totRow;
+}
+
+// ================================================================
+// EXPORT
+// ================================================================
+function exportResultsCSV(){
+  if(!results.length){notify('No results to export');return;}
+  const hdrs=['Drug Name','Generic Name','NDC','Therapeutic Class','WAC','340B Vol','Non-340B Vol','Revenue/Pack','340B Cost/Pack','Non-340B Cost/Pack','340B Revenue','Non-340B Revenue','340B Margin','Non-340B Margin','Total Revenue','Total Cost','Total Margin','Margin %'];
+  const rows=results.map(r=>[r.drug_name,r.generic_name,r.ndc,r.therapeutic_class,r.wac,r.vol340b,r.volNon,r.revPerPack.toFixed(2),r.cost340bPerPack.toFixed(2),r.costNonPerPack.toFixed(2),r.rev340b.toFixed(2),r.revNon.toFixed(2),r.gm340b.toFixed(2),r.gmNon.toFixed(2),r.totalRev.toFixed(2),r.totalCost.toFixed(2),r.totalGm.toFixed(2),r.gmPct.toFixed(2)+'%'].map(v=>`"${String(v).replace(/"/g,'""')}"`).join(','));
+  download('pharmacy_results.csv',[hdrs.join(','),...rows].join('\n'));
+  notify('Results exported');
+}
+
+function exportCSV(){
+  if(results.length)exportResultsCSV();
+  else notify('Calculate the drug library first to export results');
+}
+
+// ================================================================
+// RESET
+// ================================================================
+function resetAll(){
+  if(!confirm('Reset everything? The Drug Library, modeling list, and results will be cleared.'))return;
+  library=[];batch=[];rowOverrides={};results=[];
+  ['g_awp','g_wac_disc','g_340b','g_vol340b_pct','m_wac'].forEach(id=>setFormattedInput($(id),''));
+  ['m_drug','m_generic','m_ndc','m_class'].forEach(id=>$(id).value='');
+  $('uploadMsg').innerHTML='';
+  renderLibrary();renderBatchList();renderBatchStrip();renderBatchCalc();renderResults();updateContextCards();
+  showTab('batch',false);
+  notify('Reset complete');
+}
+
+// ================================================================
+// INIT
+// ================================================================
+document.querySelector('.wv-app').classList.add('is-compact'); // start in standard (non-advanced) mode
+initAllFormattedInputs(); // wire up all currency/percent/integer/decimal inputs on the page
+</script>
+</body>
+</html>
